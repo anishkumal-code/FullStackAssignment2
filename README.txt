@@ -1,4 +1,4 @@
-page- https://anishkumal-code.github.io/FullStackAssignment2/
+PAGE- https://anishkumal-code.github.io/FullStackAssignment2/
 
 CET138 Full Stack Development — Assignment 1 (ePortfolio)
 =========================================================
