@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CET138 Full Stack Development Assignment 1 ePortfolio by Anish Kumal (250970552), BSc.IT student at ISMT College. Covers Full Stack Development, HTML, CSS, Bootstrap 5.3, and JavaScript with five working offline demonstrations.">
+  <meta name="author" content="Anish Kumal">
+  <title>Anish Kumal — Full Stack Development ePortfolio (CET138 Assignment 1)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%23ffffff'%3EAK%3C/text%3E%3C/svg%3E">
+  <script>
+    /* Apply saved theme before first paint to prevent a light/dark flash */
+    try {
+      var savedTheme = localStorage.getItem("cet138-portfolio-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       STICKY HEADER & PRIMARY NAVIGATION
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Anish Kumal — Return to top">
+        <span class="brand-mark" aria-hidden="true">AK</span>
+        <span>
+          Anish Kumal
+          <span class="brand-sub">CET138 &middot; ePortfolio</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary sections">
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#full-stack">Full Stack</a></li>
+          <li><a href="#html">HTML</a></li>
+          <li><a href="#css">CSS</a></li>
+          <li><a href="#bootstrap">Bootstrap</a></li>
+          <li><a href="#javascript">JavaScript</a></li>
+          <li><a href="#references">References</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="theme-label">Dark</span>
+        </button>
+
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ==================================================================
+         HERO / COVER & SUBMISSION DOSSIER
+         ================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            CET138 Full Stack Development &middot; Assignment 1 (30%)
+          </span>
+
+          <h1 id="hero-heading">Building the web from semantic markup to dynamic systems.</h1>
+
+          <p class="hero-lead">
+            Hello &mdash; I am <strong>Anish Kumal</strong>, a BSc.IT undergraduate at
+            <strong>ISMT College</strong> (expected graduation 2029) preparing for
+            <strong>junior full stack developer</strong> roles. This ePortfolio documents my
+            foundational understanding of modern web architecture and front-end engineering through
+            concise technical explanations, diagrams, annotated code, and
+            <strong>five self-contained working examples</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#full-stack">
+              Start Reading (Section 01)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="#overview">Jump to All 5 Demos</a>
+            <a class="btn btn-secondary" href="#evidence">Marking Checklist</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Portfolio highlights">
+            <div>
+              <div class="stat-value">5 / 5</div>
+              <div class="stat-label">Required Topic Sections</div>
+            </div>
+            <div>
+              <div class="stat-value">5</div>
+              <div class="stat-label">Standalone Working Demos</div>
+            </div>
+            <div>
+              <div class="stat-value">100%</div>
+              <div class="stat-label">Offline-Ready in ZIP</div>
+            </div>
+            <div>
+              <div class="stat-value">BS 5.3.9</div>
+              <div class="stat-label">Locally Bundled Vendor</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Academic & Candidate Dossier -->
+        <aside class="dossier-card" aria-label="Student and submission details">
+          <div class="dossier-head">
+            <div class="avatar-monogram" aria-hidden="true">AK</div>
+            <div>
+              <h2 class="dossier-name">Anish Kumal</h2>
+              <p class="dossier-role">Aspiring Junior Full Stack Developer</p>
+            </div>
+          </div>
+
+          <dl class="dossier-list">
+            <dt>Student ID</dt>
+            <dd class="mono">250970552</dd>
+            <dt>College</dt>
+            <dd>ISMT College</dd>
+            <dt>Programme</dt>
+            <dd>BSc.IT (Class of 2029)</dd>
+            <dt>Location</dt>
+            <dd>Bharatpur, Chitwan</dd>
+            <dt>Email</dt>
+            <dd><a href="mailto:anishkumal1000@gmail.com">anishkumal1000@gmail.com</a></dd>
+            <dt>Module</dt>
+            <dd>CET138 Full Stack Dev</dd>
+            <dt>Assessment</dt>
+            <dd>Assignment 1 &mdash; ePortfolio</dd>
+            <dt>Module Tutor</dt>
+            <dd>Rupak Sir</dd>
+            <dt>Date</dt>
+            <dd>December 2026</dd>
+          </dl>
+
+          <div class="dossier-foot">
+            <span class="status-pill">&#10003; Links verified</span>
+            <span>100% offline &middot; no CDNs</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         OVERVIEW INDEX & LEARNING OUTCOMES
+         ================================================================== -->
+    <section id="overview" class="overview-band" aria-labelledby="overview-heading">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <div class="band-kicker">Portfolio Directory</div>
+            <h2 id="overview-heading">Five Assessed Sections &amp; Working Examples</h2>
+          </div>
+          <p class="band-sub">
+            Select any card to jump to its explanation, code snippet, and linked interactive demo.
+            Every section is weighted equally at 20 marks (100 marks total).
+          </p>
+        </div>
+
+        <div class="index-grid">
+          <a class="index-card" href="#full-stack">
+            <div class="index-card-top">
+              <span class="num-badge tag-fs">01</span>
+              <span class="marks-pill">20 marks</span>
+            </div>
+            <h3>What is Full Stack?</h3>
+            <p>3-tier architecture, static vs. dynamic web apps, HTTP/REST, SQL vs. NoSQL, and stack trade-offs.</p>
+            <span class="index-card-link">Demo: TaskFlow Simulator &rarr;</span>
+          </a>
+
+          <a class="index-card" href="#html">
+            <div class="index-card-top">
+              <span class="num-badge tag-html">02</span>
+              <span class="marks-pill">20 marks</span>
+            </div>
+            <h3>HTML5</h3>
+            <p>Document anatomy, semantic landmarks, accessible tables, native controls, ARIA, and validation.</p>
+            <span class="index-card-link">Demo: DevSummit 2026 &rarr;</span>
+          </a>
+
+          <a class="index-card" href="#css">
+            <div class="index-card-top">
+              <span class="num-badge tag-css">03</span>
+              <span class="marks-pill">20 marks</span>
+            </div>
+            <h3>CSS3</h3>
+            <p>Cascade, specificity, box model, Flexbox vs. Grid, custom properties, fluid type, and media queries.</p>
+            <span class="index-card-link">Demo: Narayani Roasters &rarr;</span>
+          </a>
+
+          <a class="index-card" href="#bootstrap">
+            <div class="index-card-top">
+              <span class="num-badge tag-bs">04</span>
+              <span class="marks-pill">20 marks</span>
+            </div>
+            <h3>Bootstrap 5</h3>
+            <p>12-column responsive grid, breakpoints, utility classes, modals, validation, and critical evaluation.</p>
+            <span class="index-card-link">Demo: GradLaunch Portal &rarr;</span>
+          </a>
+
+          <a class="index-card" href="#javascript">
+            <div class="index-card-top">
+              <span class="num-badge tag-js">05</span>
+              <span class="marks-pill">20 marks</span>
+            </div>
+            <h3>JavaScript</h3>
+            <p>ES6+ fundamentals, DOM &amp; event delegation, XSS safety, event loop, async/await, and storage.</p>
+            <span class="index-card-link">Demo: DevTrack Tracker &rarr;</span>
+          </a>
+        </div>
+
+        <div class="outcomes-strip" aria-label="Assessed learning outcomes">
+          <div class="outcome-box">
+            <div class="outcome-icon" aria-hidden="true">LO1</div>
+            <div>
+              <strong>Dynamic Web Technologies:</strong> Demonstrates understanding of the client,
+              server, API, and database technologies used to build dynamic web applications.
+            </div>
+          </div>
+          <div class="outcome-box">
+            <div class="outcome-icon" aria-hidden="true">LO2</div>
+            <div>
+              <strong>Design &amp; Code:</strong> Designs and codes clean, responsive, accessible
+              static and dynamic interfaces &mdash; evidenced both in this portfolio shell and in the
+              five standalone demo pages inside <code>demos/</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 01 — WHAT IS FULL STACK DEVELOPMENT?
+         ================================================================== -->
+    <section id="full-stack" class="topic-section" aria-labelledby="sec1-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-meta-row">
+            <span class="num-badge tag-fs">Section 01</span>
+            <span class="section-meta-label">20 / 100 Marks &middot; Architecture &amp; Foundations</span>
+          </div>
+          <h2 id="sec1-heading">What is Full Stack Development?</h2>
+          <p class="section-summary">
+            <strong>Full stack development</strong> is the end-to-end engineering of a web
+            application, spanning both the <strong>front-end</strong> (what users see and interact
+            with in a browser) and the <strong>back-end</strong> (the server-side logic, APIs, and
+            databases running behind the scenes), alongside supporting practices such as version
+            control, security, testing, and deployment.
+          </p>
+        </header>
+
+        <div class="prose block-gap">
+          <p>
+            The word <em>&ldquo;stack&rdquo;</em> refers to the layered combination of programming
+            languages, frameworks, protocols, and databases that cooperate to turn a user action
+            &mdash; such as submitting a job application &mdash; into persisted data and a live UI
+            update. A junior full stack developer does not need to be a master of every single tool;
+            instead, they understand how each tier connects, communicate cleanly across front-end
+            and back-end boundaries, and can build and debug complete vertical features.
+          </p>
+        </div>
+
+        <!-- 3-Tier Architecture SVG Diagram -->
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 920 235" role="img" aria-labelledby="fs-svg-title fs-svg-desc">
+            <title id="fs-svg-title">Three-Tier Full Stack Request and Response Lifecycle</title>
+            <desc id="fs-svg-desc">Diagram showing Browser Client sending HTTP JSON requests to a REST API Server, which executes parameterised SQL queries against a Database, then returns a JSON response to update the DOM.</desc>
+            <defs>
+              <marker id="arr-req" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-arrow)"/>
+              </marker>
+              <marker id="arr-res" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-arrow-ret)"/>
+              </marker>
+            </defs>
+
+            <!-- Tier 1 -->
+            <rect x="18" y="28" width="230" height="175" rx="12" fill="var(--diag-box)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+            <rect x="18" y="28" width="230" height="36" rx="12" fill="var(--tag-fs-bg)"/>
+            <text x="133" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--tag-fs-ink)">1. Presentation Tier (Client)</text>
+            <text x="36" y="88" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--ink-primary)">Web Browser</text>
+            <text x="36" y="108" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-muted)">HTML5 &middot; CSS3 &middot; Bootstrap</text>
+            <text x="36" y="126" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-muted)">JavaScript (DOM / fetch)</text>
+            <text x="36" y="152" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">&bull; Renders accessible UI</text>
+            <text x="36" y="170" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">&bull; Handles clicks &amp; forms</text>
+            <text x="36" y="188" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">&bull; Updates DOM dynamically</text>
+
+            <!-- Tier 2 -->
+            <rect x="345" y="28" width="230" height="175" rx="12" fill="var(--diag-box)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+            <rect x="345" y="28" width="230" height="36" rx="12" fill="var(--tag-bs-bg)"/>
+            <text x="460" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--tag-bs-ink)">2. Application Tier (Server)</text>
+            <text x="363" y="88" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--ink-primary)">REST API / Backend</text>
+            <text x="363" y="108" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-muted)">Node/Express &middot; Django &middot; PHP</text>
+            <text x="363" y="126" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-muted)">Routes &amp; Middleware</text>
+            <text x="363" y="152" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">&bull; Validates &amp; authenticates</text>
+            <text x="363" y="170" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">&bull; Runs business logic</text>
+            <text x="363" y="188" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">&bull; Returns HTTP status + JSON</text>
+
+            <!-- Tier 3 -->
+            <rect x="672" y="28" width="230" height="175" rx="12" fill="var(--diag-box)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+            <rect x="672" y="28" width="230" height="36" rx="12" fill="var(--ok-bg)"/>
+            <text x="787" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--ok-ink)">3. Data Tier (Database)</text>
+            <text x="690" y="88" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--ink-primary)">Persistent Storage</text>
+            <text x="690" y="108" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-muted)">PostgreSQL &middot; MySQL (SQL)</text>
+            <text x="690" y="126" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-muted)">MongoDB &middot; Redis (NoSQL)</text>
+            <text x="690" y="152" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">&bull; Stores structured records</text>
+            <text x="690" y="170" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">&bull; Enforces constraints/keys</text>
+            <text x="690" y="188" font-family="Inter, sans-serif" font-size="11" fill="var(--ink-secondary)">&bull; Survives browser reload</text>
+
+            <!-- Request Arrows (top) -->
+            <line x1="252" y1="92" x2="338" y2="92" stroke="var(--diag-arrow)" stroke-width="2.2" marker-end="url(#arr-req)"/>
+            <text x="295" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="var(--diag-arrow)">1. HTTP Req</text>
+            <text x="295" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">GET / POST</text>
+
+            <line x1="579" y1="92" x2="665" y2="92" stroke="var(--diag-arrow)" stroke-width="2.2" marker-end="url(#arr-req)"/>
+            <text x="622" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="var(--diag-arrow)">2. SQL Query</text>
+            <text x="622" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">SELECT/INSERT</text>
+
+            <!-- Response Arrows (bottom) -->
+            <line x1="668" y1="154" x2="582" y2="154" stroke="var(--diag-arrow-ret)" stroke-width="2.2" marker-end="url(#arr-res)"/>
+            <text x="625" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="var(--diag-arrow-ret)">3. Rows/Docs</text>
+            <text x="625" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">Result set</text>
+
+            <line x1="341" y1="154" x2="255" y2="154" stroke="var(--diag-arrow-ret)" stroke-width="2.2" marker-end="url(#arr-res)"/>
+            <text x="298" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="var(--diag-arrow-ret)">4. HTTP Res</text>
+            <text x="298" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-muted)">200 OK + JSON</text>
+
+            <!-- Cross-cutting bar -->
+            <rect x="18" y="212" width="884" height="18" rx="4" fill="var(--bg-subtle)"/>
+            <text x="460" y="224" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--ink-muted)">Cross-Cutting Concerns: HTTPS/TLS Security &bull; Git Version Control &bull; Automated Testing &bull; Hosting &amp; CI/CD</text>
+          </svg>
+          <figcaption>
+            <strong>Figure 1.1:</strong> Classic three-tier full stack architecture. Separating presentation,
+            business logic, and storage lets each tier be maintained, secured, and scaled independently.
+          </figcaption>
+        </figure>
+
+        <!-- Core Layers Cards -->
+        <div class="four-col">
+          <article class="card card-accent-top">
+            <div class="card-kicker">Layer 01</div>
+            <h3>Front-End (Client)</h3>
+            <p>Everything executed inside the user&rsquo;s browser: HTML structure, CSS layout, Bootstrap components, JavaScript interactivity, responsiveness, and WCAG accessibility.</p>
+          </article>
+          <article class="card card-accent-top">
+            <div class="card-kicker">Layer 02</div>
+            <h3>Back-End (Server)</h3>
+            <p>Code running on a trusted server (Node.js/Express, Python/Django, PHP/Laravel). Handles routing, authentication, server-side validation, business rules, and API responses.</p>
+          </article>
+          <article class="card card-accent-top">
+            <div class="card-kicker">Layer 03</div>
+            <h3>Database (Data)</h3>
+            <p><strong>SQL</strong> (PostgreSQL, MySQL) stores structured tables with strict schemas and ACID guarantees. <strong>NoSQL</strong> (MongoDB) stores flexible JSON-like documents.</p>
+          </article>
+          <article class="card card-accent-top">
+            <div class="card-kicker">Layer 04</div>
+            <h3>HTTP, Git &amp; DevOps</h3>
+            <p>RESTful HTTP verbs (<code>GET</code>, <code>POST</code>, <code>PATCH</code>, <code>DELETE</code>), JSON payloads, Git version control, HTTPS encryption, environment variables, and deployment.</p>
+          </article>
+        </div>
+
+        <!-- Static vs Dynamic Comparison -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Table 1.1: Static vs. Dynamic Web Applications</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Static Web Application</th>
+                <th scope="col">Dynamic Web Application</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">How content is served</th>
+                <td>Pre-built HTML, CSS, and JS files delivered verbatim to every visitor.</td>
+                <td>Generated or populated on demand from a server, API, and/or database.</td>
+              </tr>
+              <tr>
+                <th scope="row">Interactivity &amp; data</th>
+                <td>Client-side UI interactions (filters, themes, <code>localStorage</code>); no shared server database.</td>
+                <td>User accounts, real-time CRUD records shared across devices, personalised dashboards.</td>
+              </tr>
+              <tr>
+                <th scope="row">Performance &amp; hosting</th>
+                <td>Very fast, easily cached on CDNs, low hosting cost and tiny attack surface.</td>
+                <td>Requires an application runtime and database server; demands stricter security &amp; caching.</td>
+              </tr>
+              <tr>
+                <th scope="row">Typical examples</th>
+                <td>Documentation sites, marketing landing pages, this portfolio&rsquo;s <code>index.html</code>.</td>
+                <td>Job portals, e-commerce checkouts, banking apps, social feeds, Canvas LMS.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Common Stacks Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Table 1.2: Common Full Stack Technology Combinations</caption>
+            <thead>
+              <tr>
+                <th scope="col">Stack</th>
+                <th scope="col">Front-End</th>
+                <th scope="col">Back-End &amp; Runtime</th>
+                <th scope="col">Database</th>
+                <th scope="col">Key Advantage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">MERN</th>
+                <td>React</td>
+                <td>Express.js + Node.js</td>
+                <td>MongoDB (NoSQL)</td>
+                <td>Single language (JavaScript) across every tier.</td>
+              </tr>
+              <tr>
+                <th scope="row">PERN</th>
+                <td>React</td>
+                <td>Express.js + Node.js</td>
+                <td>PostgreSQL (SQL)</td>
+                <td>Full-stack JS paired with strict relational integrity.</td>
+              </tr>
+              <tr>
+                <th scope="row">LAMP</th>
+                <td>HTML/CSS/JS</td>
+                <td>PHP + Apache on Linux</td>
+                <td>MySQL / MariaDB</td>
+                <td>Mature, inexpensive hosting, huge community support.</td>
+              </tr>
+              <tr>
+                <th scope="row">Django + React</th>
+                <td>React or templates</td>
+                <td>Django (Python)</td>
+                <td>PostgreSQL / SQLite</td>
+                <td>Batteries-included auth, ORM, and admin panel.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Annotated Code Snippet -->
+        <div class="code-block">
+          <div class="code-bar">
+            <span class="code-title">Client-to-Server REST Pattern &middot; JavaScript fetch() + Express.js</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code><span class="tok-com">// 1. FRONT-END (Browser) — send JSON payload to REST endpoint</span>
+<span class="tok-kw">const</span> response = <span class="tok-kw">await</span> <span class="tok-fn">fetch</span>(<span class="tok-str">"/api/tasks"</span>, {
+  method: <span class="tok-str">"POST"</span>,
+  headers: { <span class="tok-str">"Content-Type"</span>: <span class="tok-str">"application/json"</span> },
+  body: JSON.<span class="tok-fn">stringify</span>({ title: <span class="tok-str">"Prepare CV"</span>, priority: <span class="tok-str">"High"</span> })
+});
+<span class="tok-kw">if</span> (!response.ok) <span class="tok-kw">throw new</span> <span class="tok-fn">Error</span>(<span class="tok-str">`HTTP ${response.status}`</span>);
+<span class="tok-kw">const</span> { data } = <span class="tok-kw">await</span> response.<span class="tok-fn">json</span>(); <span class="tok-com">// 201 Created</span>
+
+<span class="tok-com">// 2. BACK-END (Node.js / Express) — validate &amp; insert using parameterised SQL</span>
+app.<span class="tok-fn">post</span>(<span class="tok-str">"/api/tasks"</span>, <span class="tok-kw">async</span> (req, res) =&gt; {
+  <span class="tok-kw">const</span> title = (req.body.title || <span class="tok-str">""</span>).<span class="tok-fn">trim</span>();
+  <span class="tok-kw">if</span> (title.length &lt; <span class="tok-num">2</span>) <span class="tok-kw">return</span> res.<span class="tok-fn">status</span>(<span class="tok-num">400</span>).<span class="tok-fn">json</span>({ error: <span class="tok-str">"Title is required"</span> });
+  <span class="tok-kw">const</span> row = <span class="tok-kw">await</span> db.<span class="tok-fn">query</span>(<span class="tok-str">"INSERT INTO tasks (title) VALUES ($1) RETURNING *"</span>, [title]);
+  res.<span class="tok-fn">status</span>(<span class="tok-num">201</span>).<span class="tok-fn">json</span>({ data: row.rows[<span class="tok-num">0</span>] });
+});</code></pre>
+        </div>
+
+        <!-- Working Example 01 -->
+        <article class="demo-showcase" aria-labelledby="demo1-title">
+          <div class="demo-showcase-head">
+            <div>
+              <div class="demo-kicker">Working Example 01 &middot; Interactive Simulator</div>
+              <h3 id="demo1-title">TaskFlow &mdash; 3-Tier Full-Stack Request/Response Simulator</h3>
+              <div class="demo-file-path">demos/full-stack-demo.html &middot; fullstack-demo.css &middot; fullstack-demo.js</div>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-preview-toggle="preview-fs" aria-expanded="false">
+                <span>Preview Inline</span>
+              </button>
+              <a class="btn btn-primary btn-sm" href="demos/full-stack-demo.html">
+                Open Working Example
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="demo-showcase-body">
+            <div class="demo-explain-grid">
+              <div>
+                <h4>How the Example Works</h4>
+                <p>
+                  Because a static <code>.zip</code> submission opened locally does not run a live
+                  Node.js or PostgreSQL daemon, TaskFlow faithfully models all three tiers inside
+                  the browser. Clicking any control in the <strong>Frontend Client</strong> runs an
+                  asynchronous 4-step pipeline: constructing an HTTP/1.1 JSON request, dispatching
+                  it to a simulated Express route handler, executing an equivalent parameterised SQL
+                  statement against a <code>tasks</code> table (persisted in <code>localStorage</code>),
+                  and returning a JSON response with realistic latency to re-render the UI.
+                </p>
+                <div class="try-steps">
+                  <strong>Try this:</strong> Create a task, toggle its checkbox, click
+                  <strong>Test 400 Empty</strong> and <strong>Test 404 Bad ID</strong>, then switch
+                  inspector tabs between <em>HTTP Req</em>, <em>HTTP Res</em>,
+                  <em>Express</em>, and <em>SQL Query</em>.
+                </div>
+              </div>
+              <div>
+                <h4>What It Demonstrates</h4>
+                <ul class="demo-checklist">
+                  <li>Full CRUD mapped to REST verbs: <code>GET</code>, <code>POST</code>, <code>PATCH</code>, <code>DELETE</code>.</li>
+                  <li>Accurate HTTP status codes (<code>200</code>, <code>201</code>, <code>400</code>, <code>404</code>) and JSON payloads.</li>
+                  <li>Server-side validation rejecting bad input before touching the database.</li>
+                  <li>Parameterised SQL placeholders (<code>$1</code>, <code>$2</code>) to prevent SQL injection.</li>
+                  <li>Interactive Layer Explorer and MERN/PERN/LAMP/Django comparator.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div id="preview-fs" class="preview-drawer" hidden>
+              <div class="preview-toolbar">
+                <span>demos/full-stack-demo.html</span>
+                <div class="preview-controls">
+                  <button type="button" class="preview-size-btn is-active" data-preview-size="desktop" aria-pressed="true">Desktop</button>
+                  <button type="button" class="preview-size-btn" data-preview-size="mobile" aria-pressed="false">Mobile (390px)</button>
+                </div>
+              </div>
+              <div class="preview-stage">
+                <iframe class="preview-frame" title="Inline preview of TaskFlow Full-Stack Simulator" data-src="demos/full-stack-demo.html" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 02 — HTML
+         ================================================================== -->
+    <section id="html" class="topic-section is-alt" aria-labelledby="sec2-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-meta-row">
+            <span class="num-badge tag-html">Section 02</span>
+            <span class="section-meta-label">20 / 100 Marks &middot; Structure, Semantics &amp; Accessibility</span>
+          </div>
+          <h2 id="sec2-heading">HTML (HyperText Markup Language)</h2>
+          <p class="section-summary">
+            <strong>HTML5</strong> is the foundational markup language of the World Wide Web.
+            Following the principle of <em>separation of concerns</em>, HTML defines the
+            <strong>meaning and hierarchical structure</strong> of content &mdash; never its
+            visual styling (CSS) or interactive scripting (JavaScript). When a browser loads an
+            HTML file, it parses the tags into the <strong>Document Object Model (DOM)</strong> tree.
+          </p>
+        </header>
+
+        <div class="two-col">
+          <article class="card card-accent-html">
+            <h3>HTML5 Document Anatomy</h3>
+            <ul>
+              <li><code>&lt;!DOCTYPE html&gt;</code> switches browsers into standards mode (preventing legacy quirks mode).</li>
+              <li><code>&lt;html lang="en"&gt;</code> declares the primary language for screen-reader pronunciation and search engines.</li>
+              <li><code>&lt;head&gt;</code> holds metadata: <code>charset="UTF-8"</code> (character encoding), responsive <code>viewport</code> meta tag, <code>&lt;title&gt;</code>, and stylesheet links.</li>
+              <li><code>&lt;body&gt;</code> contains all visible document landmarks and content.</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-html">
+            <h3>Why Semantic HTML5 Matters</h3>
+            <p>Replacing generic <code>&lt;div&gt;</code> containers with meaningful elements (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>) provides three core benefits:</p>
+            <ul>
+              <li><strong>Accessibility:</strong> Screen readers build landmark menus so keyboard and visually impaired users can jump directly to content.</li>
+              <li><strong>SEO:</strong> Search crawlers weigh headings and semantic regions more accurately.</li>
+              <li><strong>Maintainability:</strong> Team members immediately understand a page&rsquo;s intent.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Non-Semantic vs Semantic Wireframe SVG -->
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 880 200" role="img" aria-labelledby="html-svg-title html-svg-desc">
+            <title id="html-svg-title">Non-Semantic Div Soup vs Semantic HTML5 Landmarks</title>
+            <desc id="html-svg-desc">Side-by-side layout wireframe comparing ambiguous div elements on the left with meaningful HTML5 landmark elements on the right.</desc>
+
+            <!-- Left: Div soup -->
+            <text x="200" y="22" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--ink-muted)">Avoid: Non-Semantic &lt;div&gt; Soup</text>
+            <rect x="30" y="34" width="340" height="28" rx="5" fill="var(--bg-subtle)" stroke="var(--diag-stroke)"/>
+            <text x="200" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">&lt;div id="top"&gt;</text>
+            <rect x="30" y="68" width="340" height="22" rx="5" fill="var(--bg-subtle)" stroke="var(--diag-stroke)"/>
+            <text x="200" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">&lt;div class="menu"&gt;</text>
+            <rect x="30" y="96" width="225" height="62" rx="5" fill="var(--bg-subtle)" stroke="var(--diag-stroke)"/>
+            <text x="142" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">&lt;div class="content"&gt;</text>
+            <rect x="261" y="96" width="109" height="62" rx="5" fill="var(--bg-subtle)" stroke="var(--diag-stroke)"/>
+            <text x="315" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">&lt;div&gt;</text>
+            <rect x="30" y="164" width="340" height="24" rx="5" fill="var(--bg-subtle)" stroke="var(--diag-stroke)"/>
+            <text x="200" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--ink-muted)">&lt;div id="bottom"&gt;</text>
+
+            <!-- Arrow -->
+            <text x="440" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="var(--tag-html-ink)">&rarr;</text>
+
+            <!-- Right: Semantic HTML5 -->
+            <text x="680" y="22" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--tag-html-ink)">Prefer: Semantic HTML5 Landmarks</text>
+            <rect x="510" y="34" width="340" height="28" rx="5" fill="var(--tag-html-bg)" stroke="var(--tag-html-bd)"/>
+            <text x="680" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--tag-html-ink)">&lt;header&gt;</text>
+            <rect x="510" y="68" width="340" height="22" rx="5" fill="var(--tag-html-bg)" stroke="var(--tag-html-bd)"/>
+            <text x="680" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--tag-html-ink)">&lt;nav aria-label="Primary"&gt;</text>
+            <rect x="510" y="96" width="225" height="62" rx="5" fill="var(--diag-box)" stroke="var(--tag-html-ink)" stroke-width="1.4"/>
+            <text x="520" y="112" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="var(--tag-html-ink)">&lt;main&gt;</text>
+            <rect x="520" y="119" width="98" height="31" rx="4" fill="var(--tag-html-bg)" stroke="var(--tag-html-bd)"/>
+            <text x="569" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-primary)">&lt;section&gt;</text>
+            <rect x="626" y="119" width="99" height="31" rx="4" fill="var(--tag-html-bg)" stroke="var(--tag-html-bd)"/>
+            <text x="675" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-primary)">&lt;article&gt;</text>
+            <rect x="741" y="96" width="109" height="62" rx="5" fill="var(--tag-html-bg)" stroke="var(--tag-html-bd)"/>
+            <text x="795" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--tag-html-ink)">&lt;aside&gt;</text>
+            <rect x="510" y="164" width="340" height="24" rx="5" fill="var(--tag-html-bg)" stroke="var(--tag-html-bd)"/>
+            <text x="680" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--tag-html-ink)">&lt;footer&gt;</text>
+          </svg>
+          <figcaption>
+            <strong>Figure 2.1:</strong> Both layouts can look identical visually, yet only the right-hand
+            structure carries machine-readable meaning for assistive technology and search engines.
+          </figcaption>
+        </figure>
+
+        <!-- Key HTML5 Categories -->
+        <div class="three-col">
+          <article class="card">
+            <h3>Forms &amp; Native Validation</h3>
+            <p>
+              Always pair inputs with explicit <code>&lt;label for&gt;</code> elements and group
+              related controls using <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.
+              Semantic input types (<code>email</code>, <code>url</code>, <code>tel</code>,
+              <code>date</code>, <code>range</code>) trigger tailored mobile keyboards and native
+              validation alongside <code>required</code>, <code>minlength</code>, and regex <code>pattern</code>.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Tables, Media &amp; Widgets</h3>
+            <p>
+              Reserve <code>&lt;table&gt;</code> strictly for tabular data &mdash; never page layout
+              &mdash; using <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>,
+              <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, and <code>scope</code>.
+              Provide descriptive <code>alt</code> text (or <code>alt=""</code> for decorative images)
+              and use native widgets like <code>&lt;details&gt;</code>, <code>&lt;progress&gt;</code>,
+              and <code>&lt;meter&gt;</code> before reaching for JavaScript.
+            </p>
+          </article>
+          <article class="card">
+            <h3>WCAG &amp; W3C Validation</h3>
+            <p>
+              Maintain a single logical <code>&lt;h1&gt;</code> and never skip heading levels merely
+              to resize text. Include a skip-to-content link, use ARIA (<code>aria-label</code>,
+              <code>aria-describedby</code>, <code>aria-current</code>) only when native HTML falls
+              short, and check markup against the <strong>W3C Markup Validation Service</strong> for
+              clean nesting and unique IDs.
+            </p>
+          </article>
+        </div>
+
+        <!-- Annotated HTML5 Code Snippet -->
+        <div class="code-block">
+          <div class="code-bar">
+            <span class="code-title">Accessible HTML5 Form Field &middot; demos/html-demo.html (excerpt)</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code><span class="tok-tag">&lt;fieldset&gt;</span>
+  <span class="tok-tag">&lt;legend&gt;</span>Personal Details<span class="tok-tag">&lt;/legend&gt;</span>
+
+  <span class="tok-com">&lt;!-- Explicit label pairing + regex constraint validation + hint association --&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span>=<span class="tok-str">"student-id"</span><span class="tok-tag">&gt;</span>Student ID (6&amp;ndash;12 digits) *<span class="tok-tag">&lt;/label&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span>=<span class="tok-str">"text"</span> <span class="tok-attr">id</span>=<span class="tok-str">"student-id"</span> <span class="tok-attr">name</span>=<span class="tok-str">"student_id"</span>
+         <span class="tok-attr">required</span> <span class="tok-attr">inputmode</span>=<span class="tok-str">"numeric"</span> <span class="tok-attr">pattern</span>=<span class="tok-str">"[0-9]{6,12}"</span>
+         <span class="tok-attr">aria-describedby</span>=<span class="tok-str">"id-hint"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">id</span>=<span class="tok-str">"id-hint"</span><span class="tok-tag">&gt;</span>Validated natively by the browser without JavaScript.<span class="tok-tag">&lt;/span&gt;</span>
+<span class="tok-tag">&lt;/fieldset&gt;</span></code></pre>
+        </div>
+
+        <!-- Working Example 02 -->
+        <article class="demo-showcase" aria-labelledby="demo2-title">
+          <div class="demo-showcase-head">
+            <div>
+              <div class="demo-kicker">Working Example 02 &middot; Zero JavaScript</div>
+              <h3 id="demo2-title">DevSummit 2026 &mdash; Pure Semantic HTML5 &amp; Registration Page</h3>
+              <div class="demo-file-path">demos/html-demo.html (standalone file)</div>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-preview-toggle="preview-html" aria-expanded="false">
+                <span>Preview Inline</span>
+              </button>
+              <a class="btn btn-primary btn-sm" href="demos/html-demo.html">
+                Open Working Example
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="demo-showcase-body">
+            <div class="demo-explain-grid">
+              <div>
+                <h4>How the Example Works</h4>
+                <p>
+                  This page is intentionally built with <strong>zero JavaScript</strong> and only a
+                  tiny ~25-line readability stylesheet (no CSS framework or decorative styling) so
+                  that its raw HTML5 semantics stand out cleanly when marked or inspected via
+                  <em>View Page Source</em>. Expandable FAQs use native
+                  <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>, and submitting a valid
+                  registration form routes to <code>#registration-note</code> using HTTP
+                  <code>GET</code> and CSS <code>:target</code>, illustrating query-string encoding
+                  without any scripting.
+                </p>
+                <div class="try-steps">
+                  <strong>Try this:</strong> Press <kbd>Tab</kbd> from the top of the page to reveal
+                  the skip link, expand the native FAQ items, then submit the form with an invalid
+                  Student ID (e.g., <code>abc</code>) to trigger native browser validation.
+                </div>
+              </div>
+              <div>
+                <h4>What It Demonstrates</h4>
+                <ul class="demo-checklist">
+                  <li>Complete landmarks: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>footer</code>, <code>address</code>.</li>
+                  <li>Inline semantics: <code>&lt;time datetime&gt;</code>, <code>&lt;abbr&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;blockquote cite&gt;</code>, <code>&lt;dl&gt;/&lt;dt&gt;/&lt;dd&gt;</code>.</li>
+                  <li>Accessible schedule <code>&lt;table&gt;</code> using <code>caption</code>, <code>scope</code>, <code>colspan</code>, and <code>rowspan</code>.</li>
+                  <li>Native <code>&lt;progress&gt;</code>, <code>&lt;meter&gt;</code>, <code>&lt;details&gt;</code>, and accessible <code>&lt;figure&gt;</code> inline SVG.</li>
+                  <li>Form with <code>fieldset</code>, <code>optgroup</code>, <code>datalist</code>, regex <code>pattern</code>, and <code>aria-describedby</code>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div id="preview-html" class="preview-drawer" hidden>
+              <div class="preview-toolbar">
+                <span>demos/html-demo.html</span>
+                <div class="preview-controls">
+                  <button type="button" class="preview-size-btn is-active" data-preview-size="desktop" aria-pressed="true">Desktop</button>
+                  <button type="button" class="preview-size-btn" data-preview-size="mobile" aria-pressed="false">Mobile (390px)</button>
+                </div>
+              </div>
+              <div class="preview-stage">
+                <iframe class="preview-frame" title="Inline preview of DevSummit 2026 Pure HTML5 Demo" data-src="demos/html-demo.html" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 03 — CSS
+         ================================================================== -->
+    <section id="css" class="topic-section" aria-labelledby="sec3-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-meta-row">
+            <span class="num-badge tag-css">Section 03</span>
+            <span class="section-meta-label">20 / 100 Marks &middot; Presentation, Layout &amp; Responsiveness</span>
+          </div>
+          <h2 id="sec3-heading">CSS (Cascading Style Sheets)</h2>
+          <p class="section-summary">
+            <strong>CSS3</strong> controls the visual presentation, typography, colour system,
+            spatial layout, motion, and responsive adaptation of HTML documents across phones,
+            tablets, desktops, and printed pages. Linking an <strong>external stylesheet</strong>
+            (<code>&lt;link rel="stylesheet"&gt;</code>) is preferred over inline or internal styles
+            because it separates presentation from markup, enables reuse across pages, and allows
+            browser caching.
+          </p>
+        </header>
+
+        <!-- Cascade, Specificity & Box Model -->
+        <div class="two-col">
+          <article class="card card-accent-css">
+            <h3>The Cascade, Inheritance &amp; Specificity</h3>
+            <p>
+              When multiple CSS rules target the same element, the browser resolves conflicts using
+              the <strong>cascade</strong>: origin &amp; importance, then
+              <strong>specificity</strong> scored as <code>(ID, Class/Attr/Pseudo-class, Element/Pseudo-element)</code>,
+              and finally source order (last declared wins on a tie). Typographic properties such as
+              <code>color</code> and <code>font-family</code> inherit down the DOM; box properties
+              such as <code>margin</code> and <code>border</code> do not.
+            </p>
+            <p>
+              <strong>Best practice:</strong> keep specificity flat using classes and avoid
+              <code>!important</code>, which makes stylesheets fragile to override.
+            </p>
+          </article>
+
+          <article class="card card-accent-css">
+            <h3>Box Model &amp; <code>box-sizing</code></h3>
+            <p>
+              Every HTML element renders as a rectangular box comprising four concentric layers:
+              <strong>Content</strong> &rarr; <strong>Padding</strong> &rarr;
+              <strong>Border</strong> &rarr; <strong>Margin</strong>.
+            </p>
+            <ul>
+              <li><code>content-box</code> (default): declared <code>width: 220px</code> + <code>20px&times;2</code> padding + <code>6px&times;2</code> border = <strong>272px</strong> rendered width.</li>
+              <li><code>border-box</code> (recommended reset): padding and border sit <em>inside</em> the declared <code>220px</code>, making multi-column math predictable.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Specificity Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Table 3.1: CSS Selector Specificity Comparison (Lowest to Highest)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Selector Example</th>
+                <th scope="col">Score (ID, Class, El)</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>*</code> (universal selector)</td>
+                <td><code>(0, 0, 0)</code></td>
+                <td>Adds zero specificity; useful for <code>box-sizing: border-box</code> resets.</td>
+              </tr>
+              <tr>
+                <td><code>p</code>, <code>h2::after</code></td>
+                <td><code>(0, 0, 1)</code> / <code>(0, 0, 2)</code></td>
+                <td>Base element and pseudo-element defaults.</td>
+              </tr>
+              <tr>
+                <td><code>.card</code>, <code>a:hover</code>, <code>[type="email"]</code></td>
+                <td><code>(0, 1, 0)</code> / <code>(0, 1, 1)</code></td>
+                <td>Classes, attributes, and pseudo-classes share the middle column.</td>
+              </tr>
+              <tr>
+                <td><code>#spec-id-demo p.spec-class</code></td>
+                <td><code>(1, 1, 1)</code></td>
+                <td>One ID beats any number of plain class selectors.</td>
+              </tr>
+              <tr>
+                <td><code>style="color: red"</code> (inline)</td>
+                <td><code>(1, 0, 0, 0)</code></td>
+                <td>Overrides external &amp; internal selectors (except <code>!important</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Flexbox vs Grid Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Table 3.2: Modern CSS Layout &mdash; Flexbox vs. CSS Grid</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Flexbox (<code>display: flex</code>)</th>
+                <th scope="col">CSS Grid (<code>display: grid</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Dimension</th>
+                <td><strong>One-dimensional</strong> (a single row <em>or</em> column at a time).</td>
+                <td><strong>Two-dimensional</strong> (rows <em>and</em> columns simultaneously).</td>
+              </tr>
+              <tr>
+                <th scope="row">Sizing approach</th>
+                <td>Content-first: items shrink/grow to fit space.</td>
+                <td>Layout-first: tracks define the structure; items align into cells.</td>
+              </tr>
+              <tr>
+                <th scope="row">Core properties</th>
+                <td><code>justify-content</code>, <code>align-items</code>, <code>flex-wrap</code>, <code>gap</code>.</td>
+                <td><code>grid-template-columns</code>, <code>grid-template-areas</code>, <code>minmax()</code>, <code>gap</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Best use cases</th>
+                <td>Navbars, button rows, tag chips, centring an icon and label.</td>
+                <td>Page shells, asymmetric bento grids, responsive card galleries.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Responsive, Variables & Accessibility Cards -->
+        <div class="three-col">
+          <article class="card">
+            <h3>Responsive Web Design</h3>
+            <p>
+              Use a <strong>mobile-first</strong> workflow: write clean single-column defaults,
+              then scale up with <code>@media (min-width: ...)</code> queries, relative units
+              (<code>rem</code>, <code>%</code>, <code>vw</code>, <code>ch</code>), and fluid
+              <code>clamp(min, preferred, max)</code> typography so text scales smoothly without
+              abrupt jumps.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Custom Properties &amp; Positioning</h3>
+            <p>
+              CSS variables (<code>--accent</code>, <code>--bg-surface</code>) live inside the
+              cascade, enabling clean light/dark theming by swapping values under
+              <code>[data-theme="dark"]</code>. Positioning modes (<code>relative</code>,
+              <code>absolute</code>, <code>fixed</code>, <code>sticky</code>) plus <code>z-index</code>
+              control pinning and layering.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Motion &amp; Inclusive Styling</h3>
+            <p>
+              Subtle <code>transition</code> and <code>@keyframes</code> cues improve usability when
+              animating compositor-friendly properties (<code>transform</code>, <code>opacity</code>).
+              Always maintain strong colour contrast, preserve visible <code>:focus-visible</code>
+              rings, and disable motion inside <code>@media (prefers-reduced-motion: reduce)</code>.
+            </p>
+          </article>
+        </div>
+
+        <!-- Annotated CSS Snippet -->
+        <div class="code-block">
+          <div class="code-bar">
+            <span class="code-title">Pure CSS3 Tokens, Fluid Grid &amp; :checked Filter &middot; demos/css-demo.css</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code><span class="tok-com">/* Intrinsic responsive card grid — zero media queries required */</span>
+<span class="tok-sel">.menu-grid</span> {
+  <span class="tok-prop">display</span>: grid;
+  <span class="tok-prop">grid-template-columns</span>: <span class="tok-fn">repeat</span>(auto-fit, <span class="tok-fn">minmax</span>(<span class="tok-num">265px</span>, <span class="tok-num">1fr</span>));
+  <span class="tok-prop">gap</span>: <span class="tok-num">1.15rem</span>;
+}
+
+<span class="tok-com">/* Pure CSS category filter via sibling combinator (~) and :not() */</span>
+<span class="tok-sel">#f-espresso:checked ~ .menu-grid .coffee-card:not([data-cat="espresso"])</span> {
+  <span class="tok-prop">display</span>: none;
+}
+
+<span class="tok-com">/* Respect users sensitive to animation */</span>
+<span class="tok-kw">@media</span> (prefers-reduced-motion: reduce) {
+  <span class="tok-sel">*, *::before, *::after</span> { <span class="tok-prop">animation-duration</span>: <span class="tok-num">0.01ms</span> <span class="tok-kw">!important</span>; }
+}</code></pre>
+        </div>
+
+        <!-- Working Example 03 -->
+        <article class="demo-showcase" aria-labelledby="demo3-title">
+          <div class="demo-showcase-head">
+            <div>
+              <div class="demo-kicker">Working Example 03 &middot; Pure CSS3 (0 JS)</div>
+              <h3 id="demo3-title">Narayani Roasters &mdash; Responsive Storefront &amp; CSS Concepts Lab</h3>
+              <div class="demo-file-path">demos/css-demo.html &middot; demos/css-demo.css</div>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-preview-toggle="preview-css" aria-expanded="false">
+                <span>Preview Inline</span>
+              </button>
+              <a class="btn btn-primary btn-sm" href="demos/css-demo.html">
+                Open Working Example
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="demo-showcase-body">
+            <div class="demo-explain-grid">
+              <div>
+                <h4>How the Example Works</h4>
+                <p>
+                  Styled with a single external stylesheet (<code>css-demo.css</code>) and
+                  <strong>zero JavaScript</strong>, this fictional Bharatpur specialty coffee
+                  storefront proves how far modern CSS3 alone reaches. Hidden checkboxes and radio
+                  inputs paired with <code>:checked</code> and the general sibling combinator
+                  (<code>~</code>) power the Espresso Dark/Cream Light theme switch, the mobile
+                  hamburger menu, and the drink category filter. A CSS Concepts Lab underneath
+                  isolates the box model, specificity cascade, Flexbox vs. Grid, and
+                  <code>position: sticky</code> side by side.
+                </p>
+                <div class="try-steps">
+                  <strong>Try this:</strong> Click <strong>Switch: Espresso Dark</strong> in the top
+                  bar, filter the 6 menu cards by category, resize the window (or use the inline
+                  <em>Mobile</em> button) to watch the pure CSS breakpoint pill update, and scroll
+                  the sticky roast log.
+                </div>
+              </div>
+              <div>
+                <h4>What It Demonstrates</h4>
+                <ul class="demo-checklist">
+                  <li>CSS Custom Properties toggled live for full Light/Dark theming.</li>
+                  <li><code>grid-template-areas</code> asymmetric bento grid reflowing at 3 breakpoints.</li>
+                  <li><code>repeat(auto-fit, minmax(265px, 1fr))</code> intrinsic card grid.</li>
+                  <li>Pure CSS <code>::before</code> badge ribbons, <code>::after</code> animated underlines, and <code>@keyframes</code> steam.</li>
+                  <li>Live side-by-side <code>content-box</code> (272px) vs. <code>border-box</code> (220px) and specificity proof.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div id="preview-css" class="preview-drawer" hidden>
+              <div class="preview-toolbar">
+                <span>demos/css-demo.html</span>
+                <div class="preview-controls">
+                  <button type="button" class="preview-size-btn is-active" data-preview-size="desktop" aria-pressed="true">Desktop</button>
+                  <button type="button" class="preview-size-btn" data-preview-size="mobile" aria-pressed="false">Mobile (390px)</button>
+                </div>
+              </div>
+              <div class="preview-stage">
+                <iframe class="preview-frame" title="Inline preview of Narayani Roasters Pure CSS3 Demo" data-src="demos/css-demo.html" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 04 — BOOTSTRAP FRAMEWORK
+         ================================================================== -->
+    <section id="bootstrap" class="topic-section is-alt" aria-labelledby="sec4-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-meta-row">
+            <span class="num-badge tag-bs">Section 04</span>
+            <span class="section-meta-label">20 / 100 Marks &middot; Component Library &amp; 12-Column Grid</span>
+          </div>
+          <h2 id="sec4-heading">Bootstrap Framework</h2>
+          <p class="section-summary">
+            <strong>Bootstrap</strong> is a widely adopted open-source, mobile-first front-end
+            framework providing a responsive <strong>12-column Flexbox grid</strong>, accessible
+            pre-styled UI components, utility classes, Sass theming variables, and interactive
+            JavaScript plugins. Notably, <strong>Bootstrap 5</strong> removed jQuery completely in
+            favour of lightweight vanilla JavaScript, adopted CSS custom properties, and introduced
+            built-in colour modes (<code>data-bs-theme="light|dark"</code>).
+          </p>
+        </header>
+
+        <!-- Visual 12-Column Grid Figure -->
+        <figure class="diagram-figure">
+          <div class="bs-grid-viz" aria-label="Visual diagram of Bootstrap 12-column grid reflowing across screen sizes">
+            <div class="bs-grid-row-label">Base 12 columns (.row &gt; .col-1 &times; 12)</div>
+            <div class="bs-grid-12">
+              <div class="bs-cell">1</div><div class="bs-cell">2</div><div class="bs-cell">3</div><div class="bs-cell">4</div>
+              <div class="bs-cell">5</div><div class="bs-cell">6</div><div class="bs-cell">7</div><div class="bs-cell">8</div>
+              <div class="bs-cell">9</div><div class="bs-cell">10</div><div class="bs-cell">11</div><div class="bs-cell">12</div>
+            </div>
+
+            <div class="bs-grid-row-label">Desktop &ge;992px (.col-lg-4 &rarr; 3 equal cards per row)</div>
+            <div class="bs-grid-12">
+              <div class="bs-cell span-4">.col-lg-4 (4/12)</div>
+              <div class="bs-cell span-4">.col-lg-4 (4/12)</div>
+              <div class="bs-cell span-4">.col-lg-4 (4/12)</div>
+            </div>
+
+            <div class="bs-grid-row-label">Tablet &ge;768px (.col-md-6 &rarr; 2 cards per row)</div>
+            <div class="bs-grid-12">
+              <div class="bs-cell span-6">.col-md-6 (6/12)</div>
+              <div class="bs-cell span-6">.col-md-6 (6/12)</div>
+            </div>
+
+            <div class="bs-grid-row-label">Asymmetric Hero / Sidebar (.col-lg-8 + .col-lg-4)</div>
+            <div class="bs-grid-12">
+              <div class="bs-cell span-8">.col-lg-8 (Main Content &mdash; 66.7%)</div>
+              <div class="bs-cell span-4">.col-lg-4 (Sidebar &mdash; 33.3%)</div>
+            </div>
+          </div>
+          <figcaption>
+            <strong>Figure 4.1:</strong> Twelve divides evenly by 1, 2, 3, 4, and 6, letting
+            developers combine classes such as <code>col-12 col-md-6 col-lg-4</code> to shift
+            seamlessly from 1 to 2 to 3 columns without writing custom media queries.
+          </figcaption>
+        </figure>
+
+        <!-- Breakpoints Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Table 4.1: Bootstrap 5.3 Responsive Breakpoints</caption>
+            <thead>
+              <tr>
+                <th scope="col">Breakpoint</th>
+                <th scope="col">Class Infix</th>
+                <th scope="col">Minimum Width</th>
+                <th scope="col">Max <code>.container</code> Width</th>
+                <th scope="col">Typical Device</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Extra small</th><td><em>None</em></td><td><code>&lt;576px</code></td><td>100%</td><td>Portrait smartphones</td></tr>
+              <tr><th scope="row">Small</th><td><code>sm</code></td><td><code>&ge;576px</code></td><td>540px</td><td>Landscape phones</td></tr>
+              <tr><th scope="row">Medium</th><td><code>md</code></td><td><code>&ge;768px</code></td><td>720px</td><td>Tablets</td></tr>
+              <tr><th scope="row">Large</th><td><code>lg</code></td><td><code>&ge;992px</code></td><td>960px</td><td>Small laptops / landscape tablets</td></tr>
+              <tr><th scope="row">Extra large</th><td><code>xl</code></td><td><code>&ge;1200px</code></td><td>1140px</td><td>Desktop monitors</td></tr>
+              <tr><th scope="row">XXL</th><td><code>xxl</code></td><td><code>&ge;1400px</code></td><td>1320px</td><td>Wide desktop displays</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Inclusion, Utilities & Critical Evaluation -->
+        <div class="three-col">
+          <article class="card card-accent-bs">
+            <h3>CDN vs. Local Bundle vs. npm</h3>
+            <p>
+              Teams can load Bootstrap via a CDN (fast prototyping), download compiled files
+              locally, or install via <code>npm</code> to customise Sass variables before building.
+              In this submission, <strong>Bootstrap 5.3.9</strong> (<code>bootstrap.min.css</code>
+              and <code>bootstrap.bundle.min.js</code>, which includes Popper.js) is
+              <strong>bundled locally</strong> inside <code>assets/vendor/bootstrap/</code> so
+              nothing breaks offline when extracted from the <code>.zip</code>.
+            </p>
+          </article>
+          <article class="card card-accent-bs">
+            <h3>Utilities &amp; <code>data-bs-*</code> API</h3>
+            <p>
+              Spacing helpers (<code>p-4</code>, <code>mb-3</code>, <code>g-4</code>), Flexbox
+              utilities (<code>d-flex</code>, <code>justify-content-between</code>), and semantic
+              surfaces (<code>bg-body-tertiary</code>) speed up layout work. Interactive widgets
+              (modals, offcanvas drawers, accordions, tooltips, dismissible alerts) can be triggered
+              declaratively via <code>data-bs-toggle</code> and <code>data-bs-target</code> with
+              minimal custom JS.
+            </p>
+          </article>
+          <article class="card card-accent-bs">
+            <h3>Critical Evaluation &amp; Trade-offs</h3>
+            <ul>
+              <li><strong>Strengths:</strong> Rapid prototyping, tested cross-browser consistency, sensible built-in ARIA defaults, and familiar conventions for teams.</li>
+              <li><strong>Trade-offs:</strong> Default styling can look generic without Sass customisation, and loading the full CSS bundle adds unused rules (~227 KB minified) if not trimmed via Sass imports or PurgeCSS.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>Design Decision &mdash; Why Mix Custom CSS and Bootstrap?</strong>
+          The main portfolio pages (<code>index.html</code>) use lean, bespoke CSS3 for an original
+          identity and tiny footprint, whereas Demo 04 (GradLaunch) uses Bootstrap
+          5.3.9 throughout to prove genuine framework proficiency &mdash; showing I know both
+          <em>how</em> to use Bootstrap and <em>when</em> custom CSS is the better tool.
+        </div>
+
+        <!-- Annotated Bootstrap Snippet -->
+        <div class="code-block">
+          <div class="code-bar">
+            <span class="code-title">Bootstrap 5.3 Grid Card &amp; Declarative Modal Trigger &middot; demos/bootstrap-demo.html</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"col-12 col-md-6 col-lg-4"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"card h-100 shadow-sm"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"card-body d-flex flex-column"</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;span</span> <span class="tok-attr">class</span>=<span class="tok-str">"badge text-bg-primary align-self-start mb-2"</span><span class="tok-tag">&gt;</span>Full Stack<span class="tok-tag">&lt;/span&gt;</span>
+      <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span>=<span class="tok-str">"h5 card-title fw-bold"</span><span class="tok-tag">&gt;</span>Junior Full Stack Developer<span class="tok-tag">&lt;/h3&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span>=<span class="tok-str">"button"</span> <span class="tok-attr">class</span>=<span class="tok-str">"btn btn-primary btn-sm mt-auto"</span>
+              <span class="tok-attr">data-bs-toggle</span>=<span class="tok-str">"modal"</span> <span class="tok-attr">data-bs-target</span>=<span class="tok-str">"#applyModal"</span><span class="tok-tag">&gt;</span>
+        Apply Now
+      <span class="tok-tag">&lt;/button&gt;</span>
+    <span class="tok-tag">&lt;/div&gt;</span>
+  <span class="tok-tag">&lt;/div&gt;</span>
+<span class="tok-tag">&lt;/div&gt;</span></code></pre>
+        </div>
+
+        <!-- Working Example 04 -->
+        <article class="demo-showcase" aria-labelledby="demo4-title">
+          <div class="demo-showcase-head">
+            <div>
+              <div class="demo-kicker">Working Example 04 &middot; Bootstrap 5.3.9 (Offline)</div>
+              <h3 id="demo4-title">GradLaunch &mdash; Responsive Junior Developer Job Portal</h3>
+              <div class="demo-file-path">demos/bootstrap-demo.html + assets/vendor/bootstrap/bootstrap.min.css &amp; .bundle.min.js</div>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-preview-toggle="preview-bs" aria-expanded="false">
+                <span>Preview Inline</span>
+              </button>
+              <a class="btn btn-primary btn-sm" href="demos/bootstrap-demo.html">
+                Open Working Example
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="demo-showcase-body">
+            <div class="demo-explain-grid">
+              <div>
+                <h4>How the Example Works</h4>
+                <p>
+                  Tied directly to the assignment&rsquo;s job-application scenario, GradLaunch is a
+                  responsive prototype built almost entirely with official Bootstrap 5.3.9 classes
+                  and JS plugins. Clicking <strong>Show 12-Col Grid</strong> reveals a translucent
+                  <code>.container &gt; .row &gt; .col-1</code> overlay so markers can verify column
+                  alignment directly. Clicking <strong>Apply Now</strong> passes <code>data-*</code>
+                  role metadata into a Bootstrap modal featuring <code>.needs-validation</code> /
+                  <code>.was-validated</code> feedback; valid submissions display a Bootstrap
+                  <code>Toast</code> and prepend the application into a responsive tracker table.
+                </p>
+                <div class="try-steps">
+                  <strong>Try this:</strong> Toggle <strong>Show 12-Col Grid</strong> and
+                  <strong>Dark Theme</strong>, shrink to mobile width to open the slide-over
+                  <strong>Offcanvas</strong> drawer, filter via <strong>Nav Pills</strong>, and
+                  submit the <strong>Quick Apply</strong> modal empty first to see Bootstrap validation.
+                </div>
+              </div>
+              <div>
+                <h4>What It Demonstrates</h4>
+                <ul class="demo-checklist">
+                  <li>Mobile-first 12-column grid (<code>col-12 col-md-6 col-lg-4</code>, <code>col-lg-7/5</code>, <code>g-4</code>).</li>
+                  <li>Sticky <code>.navbar-expand-lg</code> collapsing into an <code>.offcanvas-end</code> drawer.</li>
+                  <li>Native <code>data-bs-theme</code> light/dark switching with semantic surface tokens.</li>
+                  <li>Interactive plugins: Modals, Accordion, Nav Pills, Toast, Tooltips, Dismissible Alert.</li>
+                  <li>Forms &amp; data display: <code>.form-floating</code>, validation states, <code>.progress</code>, <code>.table-responsive</code>, <code>.pagination</code>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div id="preview-bs" class="preview-drawer" hidden>
+              <div class="preview-toolbar">
+                <span>demos/bootstrap-demo.html</span>
+                <div class="preview-controls">
+                  <button type="button" class="preview-size-btn is-active" data-preview-size="desktop" aria-pressed="true">Desktop</button>
+                  <button type="button" class="preview-size-btn" data-preview-size="mobile" aria-pressed="false">Mobile (390px)</button>
+                </div>
+              </div>
+              <div class="preview-stage">
+                <iframe class="preview-frame" title="Inline preview of GradLaunch Bootstrap 5.3 Demo" data-src="demos/bootstrap-demo.html" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 05 — JAVASCRIPT
+         ================================================================== -->
+    <section id="javascript" class="topic-section" aria-labelledby="sec5-heading">
+      <div class="container">
+        <header class="section-header">
+          <div class="section-meta-row">
+            <span class="num-badge tag-js">Section 05</span>
+            <span class="section-meta-label">20 / 100 Marks &middot; Behaviour, DOM &amp; Asynchronous Programming</span>
+          </div>
+          <h2 id="sec5-heading">JavaScript</h2>
+          <p class="section-summary">
+            <strong>JavaScript (ECMAScript)</strong> is the programming language of the web browser,
+            transforming static HTML and CSS pages into responsive, event-driven applications. It
+            reads and updates the DOM, validates user input, communicates asynchronously with APIs,
+            and persists local state &mdash; and with runtimes such as <strong>Node.js</strong>, it
+            also powers back-end servers, making it the unifying language of modern full stack work.
+          </p>
+        </header>
+
+        <!-- Core JS Concepts -->
+        <div class="two-col">
+          <article class="card card-accent-js">
+            <h3>Modern ES6+ Fundamentals</h3>
+            <ul>
+              <li><strong>Block-scoped variables:</strong> prefer <code>const</code> by default and <code>let</code> when reassigning; avoid legacy <code>var</code> due to function-scope hoisting surprises.</li>
+              <li><strong>Strict equality:</strong> use <code>===</code> and <code>!==</code> to avoid implicit type coercion bugs (e.g., <code>0 == "0"</code>).</li>
+              <li><strong>Concise syntax:</strong> arrow functions, template literals, destructuring, spread (<code>...</code>), default parameters, and <code>'use strict'</code>.</li>
+              <li><strong>Functional array methods:</strong> <code>.filter()</code>, <code>.map()</code>, <code>.reduce()</code>, <code>.find()</code>, and <code>.sort()</code> keep state transformations clear and predictable.</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-js">
+            <h3>DOM, Events &amp; XSS Safety</h3>
+            <ul>
+              <li><strong>Querying &amp; batching:</strong> use <code>querySelector</code> and build lists with <code>DocumentFragment</code> to minimise layout reflows.</li>
+              <li><strong>Event delegation:</strong> attach a single listener to a parent (e.g., <code>&lt;tbody&gt;</code>) and inspect <code>event.target.closest()</code>. This handles dynamically added buttons without leaking listeners.</li>
+              <li><strong>Security (XSS prevention):</strong> insert untrusted user strings via <code>textContent</code> rather than <code>innerHTML</code>, preventing injected <code>&lt;script&gt;</code> tags from executing.</li>
+              <li><strong>Validation:</strong> client-side validation gives instant UX feedback, while server-side validation remains mandatory for security.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Event Loop SVG Diagram -->
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 880 185" role="img" aria-labelledby="js-svg-title js-svg-desc">
+            <title id="js-svg-title">JavaScript Single-Threaded Event Loop Model</title>
+            <desc id="js-svg-desc">Diagram showing the Call Stack executing synchronous code, offloading async work to Browser Web APIs, which enqueue resolved Promises in the Microtask Queue and timers or clicks in the Task Queue, pushed back onto the Call Stack by the Event Loop when empty.</desc>
+
+            <rect x="20" y="25" width="185" height="125" rx="10" fill="var(--diag-box)" stroke="var(--tag-js-ink)" stroke-width="1.6"/>
+            <text x="112" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="var(--tag-js-ink)">Call Stack (LIFO)</text>
+            <rect x="38" y="64" width="149" height="24" rx="5" fill="var(--tag-js-bg)" stroke="var(--tag-js-bd)"/>
+            <text x="112" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-primary)">renderTable()</text>
+            <rect x="38" y="95" width="149" height="24" rx="5" fill="var(--bg-subtle)" stroke="var(--diag-stroke)"/>
+            <text x="112" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-secondary)">main()</text>
+            <text x="112" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--ink-muted)">Single-threaded</text>
+
+            <text x="237" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-muted)">offload</text>
+            <text x="237" y="94" text-anchor="middle" font-size="18" font-weight="700" fill="var(--diag-arrow)">&rarr;</text>
+
+            <rect x="270" y="25" width="210" height="125" rx="10" fill="var(--diag-box)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+            <text x="375" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="var(--ink-primary)">Browser Web APIs</text>
+            <text x="375" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-secondary)">fetch() / Network</text>
+            <text x="375" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-secondary)">setTimeout() Timers</text>
+            <text x="375" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--ink-secondary)">DOM Click / Input Events</text>
+            <text x="375" y="138" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--ink-muted)">Runs without blocking UI</text>
+
+            <text x="513" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-muted)">enqueue</text>
+            <text x="513" y="94" text-anchor="middle" font-size="18" font-weight="700" fill="var(--diag-arrow)">&rarr;</text>
+
+            <!-- Queues -->
+            <rect x="545" y="25" width="315" height="56" rx="10" fill="var(--tag-fs-bg)" stroke="var(--tag-fs-bd)" stroke-width="1.4"/>
+            <text x="702" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--tag-fs-ink)">Microtask Queue (Higher Priority)</text>
+            <text x="702" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-secondary)">Promise.then() &middot; await continuations</text>
+
+            <rect x="545" y="94" width="315" height="56" rx="10" fill="var(--ok-bg)" stroke="var(--ok-bd)" stroke-width="1.4"/>
+            <text x="702" y="115" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--ok-ink)">Callback / Task Queue</text>
+            <text x="702" y="135" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ink-secondary)">setTimeout callbacks &middot; click handlers</text>
+
+            <!-- Event loop return line -->
+            <path d="M 702 152 L 702 172 L 112 172 L 112 154" fill="none" stroke="var(--diag-arrow-ret)" stroke-width="2" stroke-dasharray="5 3"/>
+            <rect x="272" y="160" width="336" height="20" rx="10" fill="var(--bg-surface)" stroke="var(--diag-arrow-ret)"/>
+            <text x="440" y="173.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="var(--diag-arrow-ret)">&larr; Event Loop: pushes next job when stack is empty</text>
+          </svg>
+          <figcaption>
+            <strong>Figure 5.1:</strong> JavaScript executes on a single main thread, yet remains
+            non-blocking by offloading I/O and timers to Web APIs and scheduling callbacks through
+            the Event Loop. Using <code>async</code>/<code>await</code> with <code>try</code>/<code>catch</code>
+            keeps asynchronous Promise code readable.
+          </figcaption>
+        </figure>
+
+        <!-- Script Loading & Storage Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Table 5.1: Script Loading Attributes &amp; Client-Side Storage Options</caption>
+            <thead>
+              <tr>
+                <th scope="col">Mechanism</th>
+                <th scope="col">Behaviour / Lifetime</th>
+                <th scope="col">Typical Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&lt;script src="..." defer&gt;</code></td>
+                <td>Downloads in parallel without blocking HTML parsing; executes in order once DOM is ready.</td>
+                <td><strong>Default choice</strong> for application scripts (used across this portfolio).</td>
+              </tr>
+              <tr>
+                <td><code>&lt;script src="..." async&gt;</code></td>
+                <td>Downloads in parallel; executes immediately when ready (order not guaranteed).</td>
+                <td>Independent third-party scripts (e.g., analytics).</td>
+              </tr>
+              <tr>
+                <td><code>localStorage</code></td>
+                <td>Key-value strings (~5 MB) persisting across tab closes and browser restarts (same origin).</td>
+                <td>Theme preference, offline draft data, DevTrack saved records (never store passwords/secrets).</td>
+              </tr>
+              <tr>
+                <td><code>sessionStorage</code></td>
+                <td>Key-value strings cleared automatically when the browser tab closes.</td>
+                <td>Temporary multi-step form state within a single tab.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Offline Engineering Note &mdash; Classic IIFE vs. ES Modules:</strong>
+          In production hosted over HTTP/HTTPS, JavaScript is typically split with
+          <code>&lt;script type="module"&gt;</code>. However, browsers enforce strict CORS rules
+          that block <code>type="module"</code> imports when an HTML file is double-clicked over
+          <code>file://</code>. All scripts in this submission use cleanly encapsulated
+          <code>'use strict'</code> IIFEs so every feature works reliably offline straight from the
+          extracted <code>.zip</code>.
+        </div>
+
+        <!-- Annotated JS Code Snippet -->
+        <div class="code-block">
+          <div class="code-bar">
+            <span class="code-title">Event Delegation, XSS-Safe Rendering &amp; Async/Await &middot; demos/js-demo.js</span>
+            <button type="button" class="copy-btn">Copy</button>
+          </div>
+          <pre><code><span class="tok-com">// Single delegated listener handles clicks on dynamically rendered rows</span>
+tbody.<span class="tok-fn">addEventListener</span>(<span class="tok-str">"click"</span>, (event) =&gt; {
+  <span class="tok-kw">const</span> btn = event.target.<span class="tok-fn">closest</span>(<span class="tok-str">"button[data-action]"</span>);
+  <span class="tok-kw">if</span> (!btn) <span class="tok-kw">return</span>;
+  <span class="tok-kw">const</span> { id } = btn.<span class="tok-fn">closest</span>(<span class="tok-str">"tr[data-id]"</span>).dataset;
+  <span class="tok-kw">if</span> (btn.dataset.action === <span class="tok-str">"delete"</span>) <span class="tok-fn">deleteApplication</span>(id);
+});
+
+<span class="tok-com">// Async/await with try/catch/finally &amp; Set deduplication</span>
+<span class="tok-kw">async function</span> <span class="tok-fn">syncMockApi</span>(shouldFail) {
+  syncBtn.disabled = <span class="tok-kw">true</span>;
+  <span class="tok-kw">try</span> {
+    <span class="tok-kw">const</span> incoming = <span class="tok-kw">await</span> <span class="tok-fn">mockFetchRemoteJobs</span>(shouldFail);
+    <span class="tok-kw">const</span> seen = <span class="tok-kw">new</span> <span class="tok-fn">Set</span>(state.apps.<span class="tok-fn">map</span>((a) =&gt; a.id));
+    state.apps = [...incoming.<span class="tok-fn">filter</span>((j) =&gt; !seen.<span class="tok-fn">has</span>(j.id)), ...state.apps];
+    <span class="tok-fn">saveState</span>();
+    <span class="tok-fn">renderAll</span>();
+  } <span class="tok-kw">catch</span> (err) {
+    <span class="tok-fn">showErrorBanner</span>(err.message);
+  } <span class="tok-kw">finally</span> {
+    syncBtn.disabled = <span class="tok-kw">false</span>;
+  }
+}</code></pre>
+        </div>
+
+        <!-- Working Example 05 -->
+        <article class="demo-showcase" aria-labelledby="demo5-title">
+          <div class="demo-showcase-head">
+            <div>
+              <div class="demo-kicker">Working Example 05 &middot; Vanilla ES6+ (0 Frameworks)</div>
+              <h3 id="demo5-title">DevTrack &mdash; Interactive Job Application Tracker</h3>
+              <div class="demo-file-path">demos/javascript-demo.html &middot; demos/js-demo.css &middot; demos/js-demo.js</div>
+            </div>
+            <div class="demo-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-preview-toggle="preview-js" aria-expanded="false">
+                <span>Preview Inline</span>
+              </button>
+              <a class="btn btn-primary btn-sm" href="demos/javascript-demo.html">
+                Open Working Example
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="demo-showcase-body">
+            <div class="demo-explain-grid">
+              <div>
+                <h4>How the Example Works</h4>
+                <p>
+                  DevTrack follows a unidirectional data-flow loop:
+                  <em>User Event &rarr; State Update &rarr; <code>localStorage</code> Sync &rarr;
+                  DOM Re-render &rarr; Event Log</em>. It runs completely in vanilla ES6+ JavaScript
+                  without React, jQuery, or Bootstrap. Every row cell is constructed with
+                  <code>document.createElement()</code> and <code>textContent</code> inside a
+                  <code>DocumentFragment</code>, guaranteeing both smooth rendering and immunity
+                  against XSS payloads. A collapsible <strong>Live JS Event Log</strong> records
+                  each internal action in real time.
+                </p>
+                <div class="try-steps">
+                  <strong>Try this:</strong> Add a role containing <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>
+                  (it renders safely as plain text), delete a row and click <strong>Undo</strong>,
+                  tick <strong>Simulate API error</strong> and click <strong>Sync Mock API</strong>
+                  to test <code>try/catch</code> retry, or press <kbd>/</kbd> to search.
+                </div>
+              </div>
+              <div>
+                <h4>What It Demonstrates</h4>
+                <ul class="demo-checklist">
+                  <li>Full CRUD (Add, Edit modal, inline Status change, Star, Delete + 6-second Undo toast).</li>
+                  <li>Debounced search (180ms), multi-filtering, sorting, and live KPI metrics via <code>.reduce()</code>.</li>
+                  <li>Real-time validation (required fields, numeric check, <code>new URL()</code> protocol check, character counter).</li>
+                  <li><code>async/await</code> + <code>Promise</code> mock API with loading, deduplication, and error retry.</li>
+                  <li>Safe <code>localStorage</code> persistence, <code>Intl.NumberFormat</code>, and <code>Blob</code> JSON file export.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div id="preview-js" class="preview-drawer" hidden>
+              <div class="preview-toolbar">
+                <span>demos/javascript-demo.html</span>
+                <div class="preview-controls">
+                  <button type="button" class="preview-size-btn is-active" data-preview-size="desktop" aria-pressed="true">Desktop</button>
+                  <button type="button" class="preview-size-btn" data-preview-size="mobile" aria-pressed="false">Mobile (390px)</button>
+                </div>
+              </div>
+              <div class="preview-stage">
+                <iframe class="preview-frame" title="Inline preview of DevTrack Vanilla JavaScript Demo" data-src="demos/javascript-demo.html" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         EVIDENCE CHECKLIST, REFLECTION & REFERENCES
+         ================================================================== -->
+    <section id="evidence" class="topic-section is-alt" aria-labelledby="evidence-heading">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <div class="band-kicker">Assessment Mapping</div>
+            <h2 id="evidence-heading">Grading Grid Evidence Checklist</h2>
+          </div>
+          <p class="band-sub">Quick verification table mapping all five CET138 rubric criteria to their portfolio sections and standalone working demos.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Rubric Criterion</th>
+                <th scope="col">Weight</th>
+                <th scope="col">Portfolio Section</th>
+                <th scope="col">Linked Working Example</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">What is Full Stack Development</th>
+                <td>20 marks</td>
+                <td><a href="#full-stack">Section 01</a></td>
+                <td><a href="demos/full-stack-demo.html">demos/full-stack-demo.html</a></td>
+                <td><span class="status-pill">&#10003; Complete</span></td>
+              </tr>
+              <tr>
+                <th scope="row">HTML</th>
+                <td>20 marks</td>
+                <td><a href="#html">Section 02</a></td>
+                <td><a href="demos/html-demo.html">demos/html-demo.html</a></td>
+                <td><span class="status-pill">&#10003; Complete</span></td>
+              </tr>
+              <tr>
+                <th scope="row">CSS</th>
+                <td>20 marks</td>
+                <td><a href="#css">Section 03</a></td>
+                <td><a href="demos/css-demo.html">demos/css-demo.html</a></td>
+                <td><span class="status-pill">&#10003; Complete</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Bootstrap Framework</th>
+                <td>20 marks</td>
+                <td><a href="#bootstrap">Section 04</a></td>
+                <td><a href="demos/bootstrap-demo.html">demos/bootstrap-demo.html</a></td>
+                <td><span class="status-pill">&#10003; Complete</span></td>
+              </tr>
+              <tr>
+                <th scope="row">JavaScript</th>
+                <td>20 marks</td>
+                <td><a href="#javascript">Section 05</a></td>
+                <td><a href="demos/javascript-demo.html">demos/javascript-demo.html</a></td>
+                <td><span class="status-pill">&#10003; Complete</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Reflection & Next Steps -->
+        <div class="two-col block-gap">
+          <article class="card">
+            <div class="card-kicker">Reflection</div>
+            <h3>Key Engineering Takeaways</h3>
+            <p>
+              Building these five isolated demonstrations highlighted how cleanly each web layer
+              supports the next. Writing <code>html-demo.html</code> without CSS or JavaScript
+              forced careful attention to heading hierarchy, labels, and native validation; building
+              <code>css-demo.html</code> without JavaScript revealed how capable Grid, variables,
+              and modern selectors have become; and comparing it against Bootstrap 5.3 showed the
+              real trade-off between prototyping speed and bespoke visual control.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-kicker">Development Roadmap</div>
+            <h3>Next Steps Toward Full Stack</h3>
+            <p>
+              As I continue through my BSc.IT degree at ISMT College toward 2029, my next milestones
+              are replacing simulated APIs with a live <strong>Node.js + Express</strong> backend,
+              designing normalised <strong>PostgreSQL / MySQL</strong> schemas with authentication,
+              managing features through <strong>Git</strong> branches and pull requests, adding
+              automated tests, and learning a component framework such as <strong>React</strong>.
+            </p>
+          </article>
+        </div>
+
+        <!-- References -->
+        <div id="references" class="block-gap">
+          <div class="band-kicker">Sources &amp; Standards</div>
+          <h2>References</h2>
+          <ol class="ref-list">
+            <li>Bootstrap Team (2026) <em>Bootstrap v5.3 Documentation: Get started, Grid system, Components &amp; Color modes</em>. Available at: <a href="https://getbootstrap.com/docs/5.3/" target="_blank" rel="noopener noreferrer">https://getbootstrap.com/docs/5.3/</a> (Accessed: 16 December 2026).</li>
+            <li>Fielding, R., Nottingham, M. and Reschke, J. (2022) <em>RFC 9110: HTTP Semantics</em>. IETF Datatracker. Available at: <a href="https://datatracker.ietf.org/doc/html/rfc9110" target="_blank" rel="noopener noreferrer">https://datatracker.ietf.org/doc/html/rfc9110</a> (Accessed: 16 December 2026).</li>
+            <li>MDN Web Docs (2026) <em>HTML: HyperText Markup Language &mdash; Semantic elements, forms, and constraint validation</em>. Mozilla. Available at: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/HTML</a> (Accessed: 16 December 2026).</li>
+            <li>MDN Web Docs (2026) <em>CSS: Cascading Style Sheets &mdash; Cascade, box model, Flexbox, and Grid layout</em>. Mozilla. Available at: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/CSS</a> (Accessed: 16 December 2026).</li>
+            <li>MDN Web Docs (2026) <em>JavaScript &mdash; DOM, Event Loop, Promises, Fetch API, and Web Storage API</em>. Mozilla. Available at: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/JavaScript</a> (Accessed: 16 December 2026).</li>
+            <li>W3C Web Accessibility Initiative (WAI) (2024) <em>Web Content Accessibility Guidelines (WCAG) 2.2 Overview</em>. Available at: <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">https://www.w3.org/WAI/standards-guidelines/wcag/</a> (Accessed: 16 December 2026).</li>
+            <li>WHATWG (2026) <em>HTML Living Standard</em>. Available at: <a href="https://html.spec.whatwg.org/multipage/" target="_blank" rel="noopener noreferrer">https://html.spec.whatwg.org/multipage/</a> (Accessed: 16 December 2026).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-meta">
+          <strong>Anish Kumal</strong> &middot; Student ID: 250970552<br>
+          BSc.IT (Expected Graduation: 2029) &middot; ISMT College &middot; Bharatpur, Chitwan<br>
+          CET138 Full Stack Development &mdash; Assignment 1 (ePortfolio) &middot; Tutor: Rupak Sir<br>
+          Email: <a href="mailto:anishkumal1000@gmail.com">anishkumal1000@gmail.com</a>
+        </div>
+
+        <nav aria-label="Footer demo links">
+          <ul class="footer-links">
+            <li><a href="demos/full-stack-demo.html">Demo 01: Full Stack</a></li>
+            <li><a href="demos/html-demo.html">Demo 02: HTML5</a></li>
+            <li><a href="demos/css-demo.html">Demo 03: CSS3</a></li>
+            <li><a href="demos/bootstrap-demo.html">Demo 04: Bootstrap 5</a></li>
+            <li><a href="demos/javascript-demo.html">Demo 05: JavaScript</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Built with semantic HTML5, CSS3, Vanilla ES6+ JavaScript, and locally bundled Bootstrap 5.3.9.</span>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

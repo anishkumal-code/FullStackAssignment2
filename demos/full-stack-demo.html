@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow interactive 3-tier full-stack architecture simulator demonstrating Client, REST API, and Database communication.">
+  <meta name="author" content="Anish Kumal (250970552)">
+  <title>Demo 01: Full-Stack Architecture — TaskFlow Simulator | Anish Kumal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%23ffffff'%3EAK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fullstack-demo.css">
+</head>
+<body>
+  <nav class="demo-bar" aria-label="Portfolio navigation">
+    <div class="wrap demo-bar-inner">
+      <a href="../index.html#full-stack">&larr; Back to Portfolio (Section 01: Full Stack)</a>
+      <div class="demo-bar-mid">
+        <span>Demo 01 of 05 &middot; 3-Tier Architecture Simulator</span>
+        <button type="button" id="themeBtn" class="bar-btn" aria-pressed="false">Dark Mode</button>
+      </div>
+      <a href="html-demo.html">Next: Pure HTML5 &rarr;</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="page-head">
+      <h1>TaskFlow &mdash; Interactive Full-Stack Request/Response Simulator</h1>
+      <p>
+        Perform any CRUD action in the <strong>Frontend Client</strong> (left) to trace how a dynamic
+        web application sends an HTTP/JSON request to a <strong>REST API Server</strong> (centre),
+        executes a parameterised SQL query against a <strong>Database</strong> (right), and updates the UI.
+      </p>
+      <div class="note-banner" role="note">
+        <strong>Architecture Note (Offline Submission):</strong> Because this assignment is submitted as a static <code>.zip</code> opened directly in a browser, there is no live Node.js or PostgreSQL process running in the background. The server and database tiers are faithfully simulated asynchronously in JavaScript and persisted to <code>localStorage</code>. In production, the exact same JSON payloads would be sent via <code>fetch()</code> to a real backend server.
+      </div>
+    </header>
+
+    <!-- Animated 3-Tier Pipeline -->
+    <section class="pipeline" aria-label="Request and response pipeline visualiser">
+      <div id="nodeClient" class="tier-node">
+        <strong>1. Client (Browser)</strong>
+        <span>HTML / CSS / JS UI</span>
+      </div>
+      <div id="linkHttp" class="pipe-link">HTTP / JSON &harr;</div>
+      <div id="nodeServer" class="tier-node">
+        <strong>2. Backend (REST API)</strong>
+        <span>Routes &amp; Validation</span>
+      </div>
+      <div id="linkSql" class="pipe-link">SQL Query &harr;</div>
+      <div id="nodeDb" class="tier-node">
+        <strong>3. Database</strong>
+        <span>Relational Table: tasks</span>
+      </div>
+      <div id="stepStatus" class="step-status" role="status" aria-live="polite">
+        Initialising simulator...
+      </div>
+    </section>
+
+    <!-- 3-Column Interactive Workspace -->
+    <section class="sim-grid" aria-label="Interactive full-stack panels">
+      <!-- Column 1: Frontend Client -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Frontend Client (UI)</h2>
+          <span class="panel-tag">Tier 1 &middot; Browser</span>
+        </div>
+        <div class="panel-body">
+          <form id="taskForm" class="add-form" novalidate>
+            <label for="taskTitle" style="font-size:0.8rem;font-weight:600;">Add Task (<code>POST /api/tasks</code>)</label>
+            <input type="text" id="taskTitle" class="input" placeholder="e.g., Deploy app over HTTPS">
+            <div class="add-form-row">
+              <label for="taskPriority" style="position:absolute;width:1px;height:1px;overflow:hidden;">Priority</label>
+              <select id="taskPriority" class="select">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <button type="submit" class="btn btn-primary" style="flex:1;">Create Task (POST)</button>
+            </div>
+          </form>
+
+          <div class="client-toolbar" aria-label="Quick HTTP tests">
+            <button type="button" id="btnGetAll" class="btn btn-xs">GET All</button>
+            <button type="button" id="btnTest400" class="btn btn-xs">Test 400 Empty</button>
+            <button type="button" id="btnTest404" class="btn btn-xs">Test 404 Bad ID</button>
+          </div>
+
+          <ul id="taskList" class="task-list" aria-label="Tasks returned by API"></ul>
+          <div id="clientMsg" class="client-msg" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Column 2: Network & API Inspector -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>HTTP &amp; Backend Inspector</h2>
+          <span class="panel-tag">Tier 2 &middot; API</span>
+        </div>
+        <div class="panel-body">
+          <div class="http-summary">
+            <span id="inspMethod" class="method-badge m-GET">GET</span>
+            <span id="inspPath">/api/tasks</span>
+            <span id="inspStatus" class="status-badge s-ok">200 OK</span>
+          </div>
+
+          <div id="inspTabs" class="tabs" role="tablist" aria-label="Inspector view">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="request">HTTP Req</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="response">HTTP Res</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="server">Express</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sql">SQL Query</button>
+          </div>
+
+          <pre id="inspCode" class="code-view"></pre>
+
+          <div class="log-title">Recent Request Log (click to re-inspect)</div>
+          <ul id="reqLog" class="req-log"></ul>
+        </div>
+      </div>
+
+      <!-- Column 3: Live Database Table -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Database: <code>tasks</code></h2>
+          <div style="display:flex;align-items:center;gap:0.45rem;">
+            <span id="dbCount" class="panel-tag">3 rows</span>
+            <button type="button" id="btnResetDb" class="btn btn-xs">Reset DB</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <p style="font-size:0.8rem;margin-bottom:0.75rem;">
+            Live snapshot of stored records. Inserts flash green; updates flash blue. Try refreshing the page &mdash; data persists via <code>localStorage</code>.
+          </p>
+          <div class="db-wrap">
+            <table class="db-table">
+              <thead>
+                <tr>
+                  <th scope="col">id</th>
+                  <th scope="col">title</th>
+                  <th scope="col">priority</th>
+                  <th scope="col">done</th>
+                  <th scope="col">updated_at</th>
+                </tr>
+              </thead>
+              <tbody id="dbBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Interactive Explorers -->
+    <section class="lower-grid" aria-label="Full-stack concepts explorer">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Interactive Layer Explorer</h2>
+          <span class="panel-tag">Responsibilities</span>
+        </div>
+        <div class="panel-body">
+          <div id="layerPills" class="pill-row">
+            <button type="button" class="pill-btn is-active" aria-pressed="true" data-key="frontend">Frontend</button>
+            <button type="button" class="pill-btn" aria-pressed="false" data-key="api">HTTP / API</button>
+            <button type="button" class="pill-btn" aria-pressed="false" data-key="backend">Backend</button>
+            <button type="button" class="pill-btn" aria-pressed="false" data-key="database">Database</button>
+            <button type="button" class="pill-btn" aria-pressed="false" data-key="devops">Git &amp; DevOps</button>
+          </div>
+          <div id="layerInfo"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Popular Tech Stack Comparator</h2>
+          <span class="panel-tag">Trade-offs</span>
+        </div>
+        <div class="panel-body">
+          <div id="stackPills" class="pill-row">
+            <button type="button" class="pill-btn is-active" aria-pressed="true" data-key="MERN">MERN</button>
+            <button type="button" class="pill-btn" aria-pressed="false" data-key="PERN">PERN</button>
+            <button type="button" class="pill-btn" aria-pressed="false" data-key="LAMP">LAMP</button>
+            <button type="button" class="pill-btn" aria-pressed="false" data-key="DJANGO">Django + React</button>
+          </div>
+          <div id="stackInfo"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <div class="wrap demo-footer-row">
+      <span><strong>CET138 Assignment 1</strong> &middot; Anish Kumal (250970552) &middot; BSc.IT, ISMT College</span>
+      <span>
+        <a href="../index.html#full-stack">&larr; Back to ePortfolio</a> &middot;
+        <a href="html-demo.html">Next Demo: Pure HTML5 &rarr;</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="fullstack-demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pure semantic HTML5 working example for CET138 Assignment 1 — DevSummit 2026 student conference and registration page.">
+  <meta name="author" content="Anish Kumal (250970552)">
+  <title>Demo 02: Pure Semantic HTML5 — DevSummit 2026 | Anish Kumal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%23ffffff'%3EAK%3C/text%3E%3C/svg%3E">
+
+  <!--
+    INTENTIONALLY MINIMAL READABILITY STYLESHEET (NO FRAMEWORK, NO JAVASCRIPT)
+    This demo deliberately avoids custom layout/visual design so markers can
+    inspect pure semantic HTML5 elements, native browser controls (<details>,
+    <progress>, <meter>, <datalist>), and native HTML5 form validation.
+    CSS layout, styling, and theming are demonstrated separately in css-demo.html.
+  -->
+  <style>
+    body { max-width: 82ch; margin: 0 auto; padding: 1rem 1.25rem 3rem; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #1a1a1a; background: #fff; }
+    a { color: #0b4f9c; }
+    :focus-visible { outline: 3px solid #0b4f9c; outline-offset: 2px; }
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { position: static; display: inline-block; padding: 0.4rem 0.7rem; background: #0b4f9c; color: #fff; margin-bottom: 0.5rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .demo-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.6rem 0.85rem; margin-bottom: 1.25rem; background: #f3f4f6; border: 1px solid #d1d5db; font-size: 0.9rem; }
+    .demo-note { padding: 0.75rem 1rem; background: #fff7ed; border-left: 4px solid #c2410c; margin-bottom: 1.5rem; font-size: 0.92rem; }
+    header nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; padding: 0; margin: 0.5rem 0 0; }
+    .breadcrumb ol { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; font-size: 0.88rem; }
+    .breadcrumb li + li::before { content: "/"; margin-right: 0.4rem; color: #666; }
+    section, article, aside, footer { margin-top: 2rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.94rem; }
+    caption { text-align: left; font-weight: 700; margin-bottom: 0.4rem; }
+    th, td { border: 1px solid #9ca3af; padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+    thead th, tfoot td { background: #f3f4f6; }
+    figure { margin: 1.25rem 0; padding: 0.75rem; border: 1px solid #d1d5db; }
+    svg { max-width: 100%; height: auto; display: block; }
+    .tbl-scroll { overflow-x: auto; }
+    figcaption { font-size: 0.88rem; color: #4b5563; margin-top: 0.5rem; }
+    blockquote { margin: 1rem 0; padding: 0.5rem 1rem; border-left: 3px solid #6b7280; background: #f9fafb; }
+    fieldset { margin: 1.15rem 0; padding: 1rem 1.15rem; border: 1px solid #9ca3af; }
+    legend { font-weight: 700; padding: 0 0.35rem; }
+    label { font-weight: 600; }
+    .field { margin-bottom: 0.9rem; }
+    .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea { display: block; width: 100%; max-width: 34rem; padding: 0.4rem; margin-top: 0.2rem; font: inherit; box-sizing: border-box; }
+    .hint { display: block; font-size: 0.84rem; color: #4b5563; }
+    details { border: 1px solid #d1d5db; padding: 0.55rem 0.85rem; margin-bottom: 0.55rem; }
+    summary { font-weight: 600; cursor: pointer; }
+    pre { overflow-x: auto; padding: 0.85rem; background: #f3f4f6; border: 1px solid #d1d5db; font-size: 0.86rem; }
+    #registration-note { display: none; padding: 0.9rem 1rem; background: #ecfdf5; border: 1px solid #059669; margin-top: 1rem; }
+    #registration-note:target { display: block; }
+    hr { border: 0; border-top: 1px solid #d1d5db; margin: 2rem 0; }
+  </style>
+</head>
+<body>
+  <!-- Skip link lets keyboard & screen-reader users jump past repeated navigation -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Portfolio return bar -->
+  <nav class="demo-bar" aria-label="Portfolio navigation">
+    <a href="../index.html#html">&larr; Back to Portfolio</a>
+    <span><strong>Demo 02</strong> &middot; Pure Semantic HTML5 (0 JS)</span>
+    <a href="css-demo.html">Next: CSS3 &rarr;</a>
+  </nav>
+
+  <aside class="demo-note" aria-label="Demonstration note">
+    <strong>Marker Note:</strong> This page contains <strong>zero JavaScript</strong> and only a minimal readability stylesheet (no CSS framework, no custom graphics libraries). Right-click and choose <em>View Page Source</em> to inspect the semantic landmarks, accessible table structure, native HTML5 elements, and built-in constraint validation.
+  </aside>
+
+  <!-- Breadcrumb navigation using ordered list + aria-current -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">ePortfolio</a></li>
+      <li><a href="../index.html#html">HTML</a></li>
+      <li aria-current="page">DevSummit 2026 Demo</li>
+    </ol>
+  </nav>
+
+  <!-- Primary page banner landmark -->
+  <header>
+    <h1>DevSummit 2026: Student Full Stack Conference</h1>
+    <p>
+      An open one-day campus workshop covering
+      <abbr title="HyperText Markup Language">HTML</abbr>,
+      <abbr title="Cascading Style Sheets">CSS</abbr>, accessibility, and modern web architecture.
+    </p>
+    <p>
+      <strong>Date:</strong>
+      <time datetime="2026-12-28T09:30+05:45">Monday, 28 December 2026, 09:30 NPT</time>
+      &middot; <strong>Venue:</strong> Main Auditorium, Bharatpur, Chitwan
+    </p>
+
+    <nav aria-label="Page sections">
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#schedule">Schedule Table</a></li>
+        <li><a href="#glossary">Key Terms</a></li>
+        <li><a href="#capacity">Seat Capacity</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#outline">Document Outline</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <hr>
+
+  <!-- Main content landmark (unique per document) -->
+  <main id="main-content">
+
+    <!-- Section 1: Overview & Article with Figure + Inline Semantic SVG -->
+    <section id="overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">1. Event Overview</h2>
+
+      <article aria-labelledby="keynote-heading">
+        <header>
+          <h3 id="keynote-heading">Keynote: Why Semantic Markup Comes First</h3>
+          <p>
+            Posted by <span>Anish Kumal</span> on
+            <time datetime="2026-12-16">16 December 2026</time>
+          </p>
+        </header>
+
+        <p>
+          Every web page starts as an HTML document. Choosing meaningful tags such as
+          <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;nav&gt;</code>
+          instead of generic <code>&lt;div&gt;</code> containers communicates
+          <mark>document structure and meaning</mark> directly to browsers, assistive technologies,
+          and search engine crawlers.
+        </p>
+
+        <p>
+          In the morning session, attendees will navigate an unstyled page using only the
+          <kbd>Tab</kbd> and <kbd>Enter</kbd> keys to see how proper heading hierarchy
+          (<code>&lt;h1&gt;</code> down to <code>&lt;h6&gt;</code>) and associated form
+          labels make interfaces usable for everyone.
+        </p>
+
+        <!-- Accessible inline SVG inside <figure> with <figcaption> -->
+        <figure>
+          <svg viewBox="0 0 640 140" width="640" height="140" role="img" aria-labelledby="svg-title svg-desc">
+            <title id="svg-title">Semantic HTML5 Page Layout Diagram</title>
+            <desc id="svg-desc">Diagram showing header and nav at the top, main containing section and article on the left, aside on the right, and footer at the bottom.</desc>
+            <rect x="4" y="4" width="632" height="132" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+            <rect x="16" y="14" width="608" height="24" fill="#e5e7eb" stroke="#4b5563"/>
+            <text x="320" y="30" text-anchor="middle" font-family="monospace" font-size="12" fill="#111">&lt;header&gt; + &lt;nav&gt;</text>
+            <rect x="16" y="46" width="420" height="54" fill="#ffffff" stroke="#4b5563"/>
+            <text x="28" y="62" font-family="monospace" font-size="12" fill="#111">&lt;main&gt;</text>
+            <rect x="28" y="68" width="188" height="24" fill="#f3f4f6" stroke="#6b7280"/>
+            <text x="122" y="84" text-anchor="middle" font-family="monospace" font-size="11" fill="#111">&lt;section&gt;</text>
+            <rect x="228" y="68" width="196" height="24" fill="#f3f4f6" stroke="#6b7280"/>
+            <text x="326" y="84" text-anchor="middle" font-family="monospace" font-size="11" fill="#111">&lt;article&gt;</text>
+            <rect x="448" y="46" width="176" height="54" fill="#f3f4f6" stroke="#4b5563"/>
+            <text x="536" y="77" text-anchor="middle" font-family="monospace" font-size="12" fill="#111">&lt;aside&gt;</text>
+            <rect x="16" y="108" width="608" height="20" fill="#e5e7eb" stroke="#4b5563"/>
+            <text x="320" y="122" text-anchor="middle" font-family="monospace" font-size="12" fill="#111">&lt;footer&gt;</text>
+          </svg>
+          <figcaption>
+            Figure 1: Landmark regions used on this page, rendered with an accessible inline
+            <code>&lt;svg&gt;</code> element (<code>role="img"</code>, <code>&lt;title&gt;</code>, and <code>&lt;desc&gt;</code>).
+          </figcaption>
+        </figure>
+
+        <blockquote cite="https://www.w3.org/standards/webdesign/accessibility">
+          <p>
+            The Web is fundamentally designed to work for all people, whatever their hardware,
+            software, language, location, or ability.
+          </p>
+          <footer>&mdash; <cite>W3C Web Accessibility Initiative (WAI)</cite></footer>
+        </blockquote>
+      </article>
+
+      <!-- Tangentially related sidebar using <aside> -->
+      <aside aria-labelledby="bring-heading">
+        <h3 id="bring-heading">What to Bring</h3>
+        <ul>
+          <li>A laptop with any modern browser and a plain code editor.</li>
+          <li>An up-to-date copy of your student ID (free entry for BSc.IT learners).</li>
+          <li>Optional: an existing HTML file to test with keyboard navigation.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Section 2: Complex Accessible Data Table -->
+    <section id="schedule" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">2. Conference Schedule (Accessible Table)</h2>
+      <p>
+        This table uses <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>,
+        <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>scope="col"</code>,
+        <code>scope="row"</code>, <code>colspan</code>, and <code>rowspan</code> so screen
+        readers announce the correct row and column header for every cell.
+      </p>
+
+      <div class="tbl-scroll">
+      <table>
+        <caption>Table 1: DevSummit 2026 Session Timetable (28 December 2026)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">Track A (Auditorium)</th>
+            <th scope="col">Track B (Lab 2)</th>
+            <th scope="col">Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><time datetime="09:30">09:30</time> &ndash; <time datetime="10:30">10:30</time></th>
+            <td colspan="2">Opening Keynote: Semantic HTML5 &amp; the <abbr title="Document Object Model">DOM</abbr></td>
+            <td>All</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="10:45">10:45</time> &ndash; <time datetime="12:00">12:00</time></th>
+            <td>Accessible Forms &amp; Validation</td>
+            <td rowspan="2">Hands-On: Building a Multi-Page Static Site</td>
+            <td>Beginner</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="12:00">12:00</time> &ndash; <time datetime="13:00">13:00</time></th>
+            <td>Responsive Layouts with CSS Grid</td>
+            <td>Intermediate</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="13:00">13:00</time> &ndash; <time datetime="14:00">14:00</time></th>
+            <td colspan="3">Lunch Break &amp; Student Portfolio Networking</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="14:00">14:00</time> &ndash; <time datetime="15:30">15:30</time></th>
+            <td>Rapid UI Prototyping with Bootstrap 5</td>
+            <td>JavaScript Events &amp; Async Fetch</td>
+            <td>Intermediate</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">Total scheduled duration: 6 hours (including 1-hour break). All times are Nepal Time (UTC+5:45).</td>
+          </tr>
+        </tfoot>
+      </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Description List (<dl>, <dt>, <dd>) -->
+    <section id="glossary" aria-labelledby="glossary-heading">
+      <h2 id="glossary-heading">3. Glossary (Description List)</h2>
+      <p>Term-and-definition pairs are marked up with <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, and <code>&lt;dd&gt;</code>.</p>
+      <dl>
+        <dt>Semantic Element</dt>
+        <dd>An HTML tag whose name clearly describes its purpose to both developers and machines (e.g., <code>&lt;nav&gt;</code>, <code>&lt;footer&gt;</code>).</dd>
+        <dt><abbr title="Accessible Rich Internet Applications">ARIA</abbr></dt>
+        <dd>A set of attributes (such as <code>aria-label</code> and <code>aria-describedby</code>) used to enhance accessibility when native HTML alone is not enough.</dd>
+        <dt><abbr title="Document Object Model">DOM</abbr></dt>
+        <dd>The in-memory tree of nodes the browser creates when parsing an HTML document.</dd>
+      </dl>
+    </section>
+
+    <!-- Section 4: Native <progress> and <meter> elements -->
+    <section id="capacity" aria-labelledby="capacity-heading">
+      <h2 id="capacity-heading">4. Seat Capacity &amp; Feedback Indicators</h2>
+      <p>
+        HTML5 provides <code>&lt;progress&gt;</code> for task completion and
+        <code>&lt;meter&gt;</code> for a scalar gauge within a known range:
+      </p>
+      <p>
+        <label for="seats-progress">Seats reserved (84 of 120):</label><br>
+        <progress id="seats-progress" value="84" max="120">70%</progress>
+        <span>70% full</span>
+      </p>
+      <p>
+        <label for="rating-meter">Previous event accessibility score (4.6 / 5.0):</label><br>
+        <meter id="rating-meter" min="0" max="5" low="2.5" high="4" optimum="5" value="4.6">4.6 out of 5</meter>
+        <span>4.6 / 5.0 (optimal)</span>
+      </p>
+    </section>
+
+    <!-- Section 5: Native Interactive <details> / <summary> Accordion (Zero JS!) -->
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">5. Frequently Asked Questions (Native Disclosure)</h2>
+      <p>Click any question below. Expand/collapse works purely through native HTML5 <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> elements without JavaScript.</p>
+
+      <details open>
+        <summary>Is this conference free for students?</summary>
+        <p>Yes. Registration is completely free with a valid student ID.</p>
+      </details>
+
+      <details>
+        <summary>Why does this page have no JavaScript?</summary>
+        <p>This demo is part of Section 02 (HTML) of my CET138 ePortfolio. Omitting JavaScript proves that structure, disclosure widgets, semantic tables, and client-side form validation are built directly into HTML5.</p>
+      </details>
+
+      <details>
+        <summary>How do I know my form input is validated?</summary>
+        <p>Try submitting the registration form below while leaving a required field empty or entering an invalid email address. The browser will block submission and show a native validation message.</p>
+      </details>
+    </section>
+
+    <!-- Section 6: Accessible HTML5 Form with Native Constraint Validation -->
+    <section id="register" aria-labelledby="register-heading">
+      <h2 id="register-heading">6. Attendee Registration Form (Native Validation)</h2>
+      <p>
+        Fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.
+        Submitting with valid data reloads to <code>#registration-note</code> using HTTP <code>GET</code>
+        so you can observe URL query-string encoding without a backend server.
+      </p>
+
+      <form action="#registration-note" method="get" aria-describedby="form-intro-note">
+        <p id="form-intro-note" class="hint">
+          Note: Because this is a static HTML demonstration, no personal data is sent to or stored on an external server.
+        </p>
+
+        <fieldset>
+          <legend>Personal Details</legend>
+
+          <div class="field">
+            <label for="full-name">Full Name *</label>
+            <input type="text" id="full-name" name="full_name" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g., Anish Kumal" aria-describedby="name-hint">
+            <span id="name-hint" class="hint">Minimum 2 characters. Uses <code>required</code>, <code>minlength</code>, and <code>autocomplete</code>.</span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="student@example.com">
+          </div>
+
+          <div class="field">
+            <label for="student-id">Student ID (6&ndash;12 digits) *</label>
+            <input type="text" id="student-id" name="student_id" required inputmode="numeric" pattern="[0-9]{6,12}" placeholder="250970552" aria-describedby="id-hint">
+            <span id="id-hint" class="hint">Validated via regex attribute <code>pattern="[0-9]{6,12}"</code>.</span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number (optional)</label>
+            <input type="tel" id="phone" name="phone" pattern="[+0-9\s\-]{7,20}" placeholder="+977 9800000000" autocomplete="tel">
+          </div>
+
+          <div class="field">
+            <label for="portfolio-url">Portfolio or GitHub URL (optional)</label>
+            <input type="url" id="portfolio-url" name="portfolio_url" placeholder="https://example.com">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Session Preferences</legend>
+
+          <div class="field">
+            <label for="track">Preferred Track *</label>
+            <select id="track" name="track" required>
+              <option value="">-- Choose a track --</option>
+              <optgroup label="Frontend">
+                <option value="html-a11y">Semantic HTML &amp; Accessibility</option>
+                <option value="css-grid">Modern CSS Grid &amp; Flexbox</option>
+                <option value="bootstrap">Bootstrap 5 Rapid Prototyping</option>
+              </optgroup>
+              <optgroup label="Full Stack &amp; Scripting">
+                <option value="js-async">JavaScript Events &amp; Async Fetch</option>
+                <option value="static-site">Hands-On Multi-Page Site Lab</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="city">City (with <code>&lt;datalist&gt;</code> suggestions)</label>
+            <input type="text" id="city" name="city" list="city-options" placeholder="Start typing a city...">
+            <datalist id="city-options">
+              <option value="Bharatpur">
+              <option value="Kathmandu">
+              <option value="Pokhara">
+              <option value="Butwal">
+              <option value="Lalitpur">
+              <option value="Biratnagar">
+            </datalist>
+          </div>
+
+          <div class="field">
+            <label for="arrival-date">Arrival Date</label>
+            <input type="date" id="arrival-date" name="arrival_date" min="2026-12-20" max="2026-12-28" value="2026-12-28">
+          </div>
+
+          <div class="field">
+            <label for="experience">HTML Confidence Level (1 = Beginner, 5 = Confident)</label>
+            <input type="range" id="experience" name="experience" min="1" max="5" step="1" value="3">
+          </div>
+
+          <div class="field">
+            <span><strong>Attendance Mode:</strong></span><br>
+            <label><input type="radio" name="mode" value="in-person" checked> In-person (Auditorium)</label><br>
+            <label><input type="radio" name="mode" value="online"> Online livestream</label>
+          </div>
+
+          <div class="field">
+            <label for="notes">Accessibility or Dietary Notes (optional)</label>
+            <textarea id="notes" name="notes" rows="3" maxlength="250" placeholder="Let us know how we can support your attendance..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>
+              <input type="checkbox" name="code_of_conduct" value="accepted" required>
+              I agree to the conference code of conduct. *
+            </label>
+          </div>
+        </fieldset>
+
+        <p>
+          <button type="submit">Submit Registration (Test Native Validation)</button>
+          <button type="reset">Reset Form</button>
+        </p>
+      </form>
+
+      <!-- Revealed using pure CSS :target when valid form redirects to #registration-note -->
+      <aside id="registration-note" role="status" aria-live="polite">
+        <h3>Form Validated Natively!</h3>
+        <p>
+          Every required field passed HTML5 constraint validation without a single line of JavaScript.
+          Check your browser's address bar to see the <code>GET</code> query string parameters encoded
+          by the browser. In a production full-stack application, this form would use <code>method="post"</code>
+          over HTTPS and perform matching server-side validation before saving to a database.
+        </p>
+      </aside>
+    </section>
+
+    <!-- Section 7: Plain Document Outline for Marker Review -->
+    <section id="outline" aria-labelledby="outline-heading">
+      <h2 id="outline-heading">7. Semantic Document Outline</h2>
+      <pre>body
+├── a.skip-link (#main-content)
+├── nav[aria-label="Portfolio navigation"]
+├── aside.demo-note
+├── nav[aria-label="Breadcrumb"] &gt; ol
+├── header
+│   ├── h1 (DevSummit 2026)
+│   └── nav[aria-label="Page sections"] &gt; ul
+├── main#main-content
+│   ├── section#overview &gt; h2 &gt; article (h3, figure &gt; svg + figcaption, blockquote) + aside
+│   ├── section#schedule &gt; h2 &gt; table (caption, thead, tbody, tfoot)
+│   ├── section#glossary &gt; h2 &gt; dl (dt, dd)
+│   ├── section#capacity &gt; h2 &gt; progress + meter
+│   ├── section#faq &gt; h2 &gt; details &gt; summary
+│   ├── section#register &gt; h2 &gt; form (fieldset, legend, label, input/select/datalist/textarea)
+│   └── section#outline &gt; h2 &gt; pre
+└── footer &gt; address</pre>
+    </section>
+
+  </main>
+
+  <hr>
+
+  <!-- Document footer landmark with semantic <address> -->
+  <footer>
+    <address>
+      Organised for demonstration by <strong>Anish Kumal</strong> (Student ID: 250970552) &mdash;
+      BSc.IT, ISMT College, Bharatpur, Chitwan.<br>
+      Contact: <a href="mailto:anishkumal1000@gmail.com">anishkumal1000@gmail.com</a>
+    </address>
+    <p>
+      <a href="#top">Back to top</a> &middot;
+      <a href="../index.html#html">&larr; Return to CET138 ePortfolio</a> &middot;
+      <a href="css-demo.html">Next Demo: Pure CSS3 &rarr;</a>
+    </p>
+  </footer>
+</body>
+</html>

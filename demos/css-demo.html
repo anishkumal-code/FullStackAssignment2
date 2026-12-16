@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pure CSS3 responsive storefront and interactive layout lab (zero JavaScript) — CET138 Assignment 1 Demo 03.">
+  <meta name="author" content="Anish Kumal (250970552)">
+  <title>Demo 03: Pure CSS3 — Narayani Roasters | Anish Kumal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%23ffffff'%3EAK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css-demo.css">
+</head>
+<body>
+  <!-- Hidden checkbox controlling Light/Dark CSS custom properties via ~ combinator -->
+  <input type="checkbox" id="theme-switch" class="vh-input" aria-label="Toggle Espresso Dark theme">
+
+  <div class="shell">
+    <!-- Top Portfolio Bar -->
+    <nav class="demo-bar" aria-label="Portfolio navigation">
+      <div class="wrap demo-bar-inner">
+        <a href="../index.html#css">&larr; Back to Portfolio (Section 03: CSS)</a>
+        <div class="demo-bar-mid">
+          <span>Demo 03 &middot; Pure CSS3 (0 JS)</span>
+          <span class="bp-badge" aria-label="Current responsive breakpoint"></span>
+          <label for="theme-switch" class="theme-pill"><span class="switch-text"></span></label>
+        </div>
+        <a href="bootstrap-demo.html">Next: Bootstrap 5 &rarr;</a>
+      </div>
+    </nav>
+
+    <!-- Hidden checkbox controlling mobile navigation drawer via ~ combinator -->
+    <input type="checkbox" id="nav-switch" class="vh-input" aria-label="Toggle mobile menu">
+
+    <!-- Sticky Flexbox Header -->
+    <header class="roast-header">
+      <div class="wrap header-row">
+        <a class="roast-brand" href="#top">
+          <span class="roast-brand-dot" aria-hidden="true">NR</span>
+          Narayani Roasters
+        </a>
+
+        <label for="nav-switch" class="nav-burger">Menu &#9776;</label>
+
+        <nav class="roast-nav" aria-label="Storefront navigation">
+          <a href="#craft">Our Craft</a>
+          <a href="#menu">Menu Filter</a>
+          <a href="#css-lab">CSS Concepts Lab</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero: CSS Grid + clamp() + @keyframes SVG steam -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="kicker">Small-Batch Coffee &middot; Bharatpur, Chitwan</span>
+            <h1 id="hero-title">Crafted with warmth, styled in pure CSS3.</h1>
+            <p class="hero-lead">
+              A fictional specialty coffee storefront built strictly with external CSS3
+              (<code>css-demo.css</code>) and <strong>zero JavaScript</strong>. Toggle the theme
+              above, resize your browser window, or filter the menu below &mdash; every interaction
+              runs purely through CSS selectors, variables, and media queries.
+            </p>
+            <div class="btn-row">
+              <a class="cta cta-solid" href="#menu">Try CSS-Only Filter</a>
+              <a class="cta cta-outline" href="#css-lab">Inspect CSS Lab</a>
+            </div>
+          </div>
+
+          <figure class="hero-art">
+            <svg viewBox="0 0 220 190" role="img" aria-label="Stylised warm coffee cup with gently rising animated steam lines">
+              <!-- Rising steam animated via CSS @keyframes -->
+              <path class="steam-1" d="M78 58 C72 44, 86 34, 80 20" fill="none" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/>
+              <path class="steam-2" d="M105 54 C99 38, 113 28, 107 14" fill="none" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/>
+              <path class="steam-3" d="M132 58 C126 44, 140 34, 134 20" fill="none" stroke="#9a3412" stroke-width="4" stroke-linecap="round"/>
+              <!-- Cup body -->
+              <path d="M46 74 H162 L152 136 C150 148, 140 156, 128 156 H80 C68 156, 58 148, 56 136 Z" fill="#9a3412"/>
+              <path d="M52 74 H156 L154 88 H54 Z" fill="#431407"/>
+              <!-- Handle -->
+              <path d="M159 88 H172 C183 88, 190 96, 190 107 C190 119, 182 127, 170 127 H155" fill="none" stroke="#9a3412" stroke-width="10" stroke-linecap="round"/>
+              <!-- Saucer -->
+              <ellipse cx="104" cy="164" rx="74" ry="10" fill="#78675c" opacity="0.35"/>
+              <rect x="44" y="156" width="120" height="8" rx="4" fill="#54453c"/>
+            </svg>
+            <figcaption><code>@keyframes steamRise</code> &middot; honours <code>prefers-reduced-motion</code></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- CSS Grid Template Areas Bento -->
+      <section id="craft" class="band band-alt" aria-labelledby="craft-title">
+        <div class="wrap">
+          <div class="band-head">
+            <span class="kicker">2D Layout &middot; grid-template-areas</span>
+            <h2 id="craft-title">Asymmetric Bento Grid</h2>
+            <p>
+              Resize the viewport from desktop to tablet to mobile. Instead of duplicating HTML,
+              two concise <code>@media</code> queries redefine <code>grid-template-areas</code>
+              to rearrange the four cards cleanly.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card area-origin">
+              <div>
+                <div class="tag-mini">area: origin (spans 2 rows)</div>
+                <h3>High-Altitude Nepali Arabica</h3>
+                <p>
+                  Sourced from smallholder hillside farms in Gulmi and Syangja, washed in cool
+                  mountain spring water, and sun-dried on raised beds for balanced sweetness.
+                </p>
+              </div>
+              <div class="tag-mini">1,250m &ndash; 1,550m elevation</div>
+            </article>
+
+            <article class="bento-card area-roast">
+              <div class="tag-mini">area: roast</div>
+              <h3>Roasted Weekly</h3>
+              <p>5 kg micro-batches profiled for clean caramel notes without harsh bitterness.</p>
+            </article>
+
+            <article class="bento-card area-brew">
+              <div class="tag-mini">area: brew</div>
+              <h3>Dialled Precision</h3>
+              <p>Filtered water, 9-bar espresso extraction, and hand-poured V60 recipes.</p>
+            </article>
+
+            <article class="bento-card area-visit">
+              <div class="tag-mini">area: visit (spans 2 columns on desktop)</div>
+              <h3>Narayangadh Riverside Tasting Bar</h3>
+              <p>Open daily 07:00 &ndash; 20:00 in Bharatpur, Chitwan. Sample flights every Saturday morning.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pure CSS Radio Filter + auto-fit Grid -->
+      <section id="menu" class="band" aria-labelledby="menu-title">
+        <div class="wrap">
+          <div class="band-head">
+            <span class="kicker">Selectors &middot; :checked + ~ + :not()</span>
+            <h2 id="menu-title">CSS-Only Interactive Menu Filter</h2>
+            <p>
+              Select a category below. Hidden <code>&lt;input type="radio"&gt;</code> buttons paired
+              with the general sibling combinator (<code>~</code>) and <code>:not()</code> hide
+              unmatched cards without JavaScript. Cards lay out automatically via
+              <code>repeat(auto-fit, minmax(265px, 1fr))</code>.
+            </p>
+          </div>
+
+          <!-- Radio buttons MUST precede .filter-bar and .menu-grid as siblings -->
+          <input type="radio" name="cat" id="f-all" class="vh-input" checked>
+          <input type="radio" name="cat" id="f-espresso" class="vh-input">
+          <input type="radio" name="cat" id="f-pourover" class="vh-input">
+          <input type="radio" name="cat" id="f-cold" class="vh-input">
+
+          <div class="filter-bar" role="group" aria-label="Filter menu by category">
+            <label for="f-all" class="filter-tab">All Drinks (6)</label>
+            <label for="f-espresso" class="filter-tab">Espresso (2)</label>
+            <label for="f-pourover" class="filter-tab">Pour-Over (2)</label>
+            <label for="f-cold" class="filter-tab">Cold Brew (2)</label>
+          </div>
+
+          <div class="menu-grid">
+            <article class="coffee-card is-featured" data-cat="espresso">
+              <span class="card-cat">Espresso</span>
+              <h3>Gulmi Double Cortado</h3>
+              <p>Equal parts velvety double ristretto and silky steamed local milk in a warm glass.</p>
+              <div class="card-foot">
+                <span class="price">NPR 240</span>
+                <span class="notes-chip">Cocoa &middot; Hazelnut</span>
+              </div>
+            </article>
+
+            <article class="coffee-card" data-cat="espresso">
+              <span class="card-cat">Espresso</span>
+              <h3>Cinnamon Flat White</h3>
+              <p>Micro-foamed milk folded over our medium house blend with a subtle spice finish.</p>
+              <div class="card-foot">
+                <span class="price">NPR 270</span>
+                <span class="notes-chip">Toffee &middot; Spice</span>
+              </div>
+            </article>
+
+            <article class="coffee-card is-featured" data-cat="pourover">
+              <span class="card-cat">Pour-Over</span>
+              <h3>Syangja Washed V60</h3>
+              <p>Clarity-focused hand pour highlighting bright mandarin acidity and floral aroma.</p>
+              <div class="card-foot">
+                <span class="price">NPR 290</span>
+                <span class="notes-chip">Citrus &middot; Jasmine</span>
+              </div>
+            </article>
+
+            <article class="coffee-card" data-cat="pourover">
+              <span class="card-cat">Pour-Over</span>
+              <h3>Ilam Honey Chemex</h3>
+              <p>Honey-processed single origin producing a syrupy body and brown-sugar sweetness.</p>
+              <div class="card-foot">
+                <span class="price">NPR 310</span>
+                <span class="notes-chip">Peach &middot; Honey</span>
+              </div>
+            </article>
+
+            <article class="coffee-card" data-cat="cold">
+              <span class="card-cat">Cold Brew</span>
+              <h3>18-Hour Slow Cold Brew</h3>
+              <p>Coarsely ground dark-medium roast steeped overnight in chilled filtered water.</p>
+              <div class="card-foot">
+                <span class="price">NPR 260</span>
+                <span class="notes-chip">Dark Choc &middot; Smooth</span>
+              </div>
+            </article>
+
+            <article class="coffee-card" data-cat="cold">
+              <span class="card-cat">Cold Brew</span>
+              <h3>Citrus Espresso Tonic</h3>
+              <p>Crisp botanical tonic poured over ice, topped with chilled espresso and orange peel.</p>
+              <div class="card-foot">
+                <span class="price">NPR 320</span>
+                <span class="notes-chip">Bright &middot; Crisp</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CSS Concepts Lab -->
+      <section id="css-lab" class="band band-alt" aria-labelledby="lab-title">
+        <div class="wrap">
+          <div class="band-head">
+            <span class="kicker">Core Mechanics &middot; Visual Proof</span>
+            <h2 id="lab-title">CSS Concepts Lab</h2>
+            <p>Four foundational CSS3 mechanics demonstrated live alongside the storefront.</p>
+          </div>
+
+          <div class="lab-grid">
+            <!-- 1. Box Model -->
+            <article class="lab-card is-full">
+              <h3>1. Box Model: <code>content-box</code> vs. <code>border-box</code></h3>
+              <p>
+                Both boxes below declare the <strong>exact same</strong> CSS:
+                <code>width: 220px; padding: 20px; border: 6px solid;</code>.
+                Orange dashed outer area represents margin; green represents padding.
+              </p>
+              <div class="box-compare">
+                <div class="bm-margin">
+                  <div class="bm-box bm-content-box">
+                    <div class="bm-inner">
+                      <strong>content-box</strong><br>
+                      220 + 40 + 12 = <strong>272px</strong><br>
+                      <small>(default in browsers)</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="bm-margin">
+                  <div class="bm-box bm-border-box">
+                    <div class="bm-inner">
+                      <strong>border-box</strong><br>
+                      Total = <strong>220px</strong><br>
+                      <small>(padding &amp; border inside)</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Specificity -->
+            <article class="lab-card" id="spec-id-demo">
+              <h3>2. Cascade &amp; Specificity</h3>
+              <p>
+                Even when declared <em>earlier</em> in <code>css-demo.css</code>, a higher-specificity
+                selector overrides lower-specificity rules (ID, Class/Attr/Pseudo, Element):
+              </p>
+              <div class="spec-stack">
+                <div class="spec-sample s-el">Element selector: <code>p</code> &rarr; (0, 0, 1)</div>
+                <div class="spec-sample s-cls">Class + element: <code>.stack p.cls</code> &rarr; (0, 2, 1)</div>
+                <p class="spec-sample spec-class">ID selector wins: <code>#spec-id-demo p.spec-class</code> &rarr; (1, 1, 1)</p>
+              </div>
+            </article>
+
+            <!-- 3. Flexbox vs Grid -->
+            <article class="lab-card">
+              <h3>3. Flexbox (1D) vs. CSS Grid (2D)</h3>
+              <p><strong>Flexbox</strong> distributes items along a single axis (<code>justify-content: space-between</code>):</p>
+              <div class="flex-row-demo">
+                <span class="mini-tile">Brand</span>
+                <span class="mini-tile">Nav Links</span>
+                <span class="mini-tile">CTA</span>
+              </div>
+              <p><strong>CSS Grid</strong> controls rows and columns simultaneously:</p>
+              <div class="grid-2d-demo">
+                <span class="mini-tile span-2">col span 2</span>
+                <span class="mini-tile span-row">row<br>span 2</span>
+                <span class="mini-tile">Cell A</span>
+                <span class="mini-tile">Cell B</span>
+              </div>
+            </article>
+
+            <!-- 4. Sticky Positioning -->
+            <article class="lab-card is-full">
+              <h3>4. <code>position: sticky</code> Inside a Scrollable Container</h3>
+              <p>Scroll inside the tasting log below &mdash; the header stays pinned to <code>top: 0</code> of its scroll container until you leave it.</p>
+              <div class="sticky-scroll" tabindex="0" aria-label="Scrollable roast log">
+                <div class="sticky-pin">Pinned Header &middot; Batch #2026-12 Roast Notes</div>
+                <p><strong>00:00 &mdash; Charge:</strong> Green Gulmi Arabica dropped into preheated drum at 185&deg;C.</p>
+                <p><strong>04:30 &mdash; Drying Phase Complete:</strong> Beans shift from grassy green to pale yellow with toasted-hay aroma.</p>
+                <p><strong>07:15 &mdash; Maillard Reaction:</strong> Sugars and amino acids caramelise; warm nutty notes develop rapidly.</p>
+                <p><strong>09:40 &mdash; First Crack:</strong> Audible popping begins around 196&deg;C as trapped moisture expands the bean.</p>
+                <p><strong>11:05 &mdash; Drop &amp; Cool:</strong> Released into cooling tray for a balanced medium roast profile.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="roast-footer">
+      <div class="wrap roast-footer-row">
+        <span>Fictional showcase for <strong>CET138 Assignment 1</strong> &middot; Anish Kumal (250970552)</span>
+        <span>
+          <a href="../index.html#css">&larr; Back to ePortfolio</a> &middot;
+          <a href="bootstrap-demo.html">Next Demo: Bootstrap 5 &rarr;</a>
+        </span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

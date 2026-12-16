@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bootstrap 5.3.9 responsive junior developer job portal demo — CET138 Assignment 1 Demo 04.">
+  <meta name="author" content="Anish Kumal (250970552)">
+  <title>Demo 04: Bootstrap 5.3 — GradLaunch Job Portal | Anish Kumal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%23ffffff'%3EAK%3C/text%3E%3C/svg%3E">
+
+  <!-- Official Bootstrap 5.3.9 bundled locally for 100% offline reliability -->
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
+
+  <!-- Minimal custom styles: local font-face + optional 12-column grid overlay -->
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("../assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    :root {
+      --bs-body-font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    h1, h2, h3, h4, .navbar-brand {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1080;
+      pointer-events: none;
+      display: none;
+    }
+    .grid-overlay.is-visible { display: block; }
+    .grid-overlay .col-1 > div {
+      height: 100vh;
+      background: rgba(99, 102, 241, 0.14);
+      border-inline: 1px dashed rgba(99, 102, 241, 0.45);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #4338ca;
+      padding-top: 72px;
+      text-align: center;
+    }
+    .job-card { transition: transform 0.16s ease, box-shadow 0.16s ease; }
+    .job-card:hover { transform: translateY(-3px); }
+    .bp-indicator::after { content: "xs (<576px)"; }
+    @media (min-width: 576px) { .bp-indicator::after { content: "sm (≥576px)"; } }
+    @media (min-width: 768px) { .bp-indicator::after { content: "md (≥768px)"; } }
+    @media (min-width: 992px) { .bp-indicator::after { content: "lg (≥992px)"; } }
+    @media (min-width: 1200px) { .bp-indicator::after { content: "xl (≥1200px)"; } }
+    @media (min-width: 1400px) { .bp-indicator::after { content: "xxl (≥1400px)"; } }
+  </style>
+</head>
+<body class="bg-body-tertiary">
+
+  <!-- Optional Visual 12-Column Bootstrap Grid Overlay -->
+  <div id="gridOverlay" class="grid-overlay" aria-hidden="true">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-1"><div>1</div></div><div class="col-1"><div>2</div></div>
+        <div class="col-1"><div>3</div></div><div class="col-1"><div>4</div></div>
+        <div class="col-1"><div>5</div></div><div class="col-1"><div>6</div></div>
+        <div class="col-1"><div>7</div></div><div class="col-1"><div>8</div></div>
+        <div class="col-1"><div>9</div></div><div class="col-1"><div>10</div></div>
+        <div class="col-1"><div>11</div></div><div class="col-1"><div>12</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Return & Bootstrap Controls Bar -->
+  <div class="bg-dark text-light py-2 border-bottom border-secondary small">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <a href="../index.html#bootstrap" class="link-info text-decoration-none fw-medium">
+        &larr; Back to Portfolio (Section 04: Bootstrap)
+      </a>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="badge text-bg-secondary font-monospace">Bootstrap 5.3.9 (Offline)</span>
+        <span class="badge text-bg-primary font-monospace bp-indicator" aria-label="Active Bootstrap breakpoint">BP: </span>
+        <button type="button" id="toggleGridBtn" class="btn btn-outline-light btn-sm py-0 px-2" aria-pressed="false">
+          Show 12-Col Grid
+        </button>
+        <button type="button" id="bsThemeBtn" class="btn btn-outline-warning btn-sm py-0 px-2" aria-pressed="false">
+          Dark Theme
+        </button>
+      </div>
+      <a href="javascript-demo.html" class="link-info text-decoration-none fw-medium">
+        Next: JavaScript &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Responsive Bootstrap Navbar with Offcanvas Mobile Drawer -->
+  <nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top shadow-sm" aria-label="GradLaunch navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#top">
+        <span class="badge text-bg-primary rounded-2 px-2 py-1">GL</span>
+        GradLaunch
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileDrawer" aria-controls="mobileDrawer" aria-label="Open navigation drawer">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileDrawer" aria-labelledby="mobileDrawerLabel">
+        <div class="offcanvas-header border-bottom">
+          <h5 class="offcanvas-title fw-bold" id="mobileDrawerLabel">GradLaunch Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body align-items-lg-center">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item"><a class="nav-link active fw-medium" aria-current="page" href="#roles">Open Roles</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tracker">My Tracker</a></li>
+            <li class="nav-item"><a class="nav-link" href="#prep-faq">Interview FAQ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#audit">Components Used</a></li>
+          </ul>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-primary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#applyModal" data-role="General Junior Developer" data-company="GradLaunch Talent Pool">
+              Quick Apply
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <!-- Breadcrumb + Dismissible Alert -->
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="../index.html">ePortfolio</a></li>
+        <li class="breadcrumb-item"><a href="../index.html#bootstrap">Bootstrap Framework</a></li>
+        <li class="breadcrumb-item active" aria-current="page">GradLaunch Demo</li>
+      </ol>
+    </nav>
+
+    <div class="alert alert-primary alert-dismissible fade show d-flex align-items-center gap-2 small" role="alert">
+      <span class="badge text-bg-primary">Tip</span>
+      <span>
+        Click <strong>Show 12-Col Grid</strong> or <strong>Dark Theme</strong> in the top bar to test
+        Bootstrap's responsive grid gutters and native <code>data-bs-theme</code> mode. Resize the browser to watch the breakpoint badge update.
+      </span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss notice"></button>
+    </div>
+
+    <!-- Hero Row (col-lg-7 + col-lg-5) -->
+    <section class="row g-4 align-items-center py-3 mb-4">
+      <div class="col-12 col-lg-7">
+        <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary border border-primary-subtle mb-3 px-3 py-2">
+          Graduate &amp; Junior Developer Portal &middot; Demo
+        </span>
+        <h1 class="display-5 fw-bold mb-3">Launch your first full stack developer role.</h1>
+        <p class="lead text-body-secondary mb-4">
+          A responsive prototype inspired by the CET138 assignment scenario, built using locally
+          bundled <strong>Bootstrap 5.3.9</strong> (zero jQuery, zero external CDN calls).
+          Every card, tab, modal, offcanvas drawer, alert, and validated form uses official Bootstrap components.
+        </p>
+        <div class="btn-group" role="group" aria-label="Primary actions">
+          <a href="#roles" class="btn btn-primary px-4">Browse 6 Roles</a>
+          <a href="#audit" class="btn btn-outline-secondary px-4">Inspect Classes</a>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <div class="card border shadow-sm">
+          <div class="card-header bg-body d-flex justify-content-between align-items-center py-3">
+            <span class="fw-bold">Candidate Readiness</span>
+            <span class="badge text-bg-success">85% Ready</span>
+          </div>
+          <div class="card-body">
+            <p class="small text-body-secondary mb-2">Anish Kumal &middot; BSc.IT (Class of 2029)</p>
+            <div class="progress mb-3" role="progressbar" aria-label="Overall portfolio readiness" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="height: 10px;">
+              <div class="progress-bar bg-primary" style="width: 85%"></div>
+            </div>
+            <ul class="list-group list-group-flush small">
+              <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                HTML5 &amp; Semantic Markup <span class="badge text-bg-success rounded-pill">Complete</span>
+              </li>
+              <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                CSS3 &amp; Responsive Layout <span class="badge text-bg-success rounded-pill">Complete</span>
+              </li>
+              <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                Bootstrap 5 Framework <span class="badge text-bg-success rounded-pill">Complete</span>
+              </li>
+              <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                JavaScript ES6+ &amp; DOM <span class="badge text-bg-info rounded-pill">In Progress</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roles Section: Bootstrap Nav Pills + Responsive Card Grid -->
+    <section id="roles" class="mb-5">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+        <div>
+          <h2 class="h3 fw-bold mb-1">Featured Junior Roles</h2>
+          <p class="text-body-secondary small mb-0">Responsive grid: <code>col-12 col-md-6 col-lg-4</code> (1 &rarr; 2 &rarr; 3 columns).</p>
+        </div>
+
+        <ul class="nav nav-pills" id="roleFilter" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active btn-sm" type="button" role="tab" aria-selected="true" data-filter="all">All (6)</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link btn-sm" type="button" role="tab" aria-selected="false" data-filter="fullstack">Full Stack (2)</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link btn-sm" type="button" role="tab" aria-selected="false" data-filter="frontend">Frontend (2)</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link btn-sm" type="button" role="tab" aria-selected="false" data-filter="backend">Backend (2)</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="row g-4" id="jobGrid">
+        <!-- Card 1 -->
+        <div class="col-12 col-md-6 col-lg-4 job-col" data-category="fullstack">
+          <div class="card h-100 shadow-sm job-card">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge text-bg-primary">Full Stack</span>
+                <span class="badge text-bg-light border text-body">Hybrid &middot; Kathmandu</span>
+              </div>
+              <h3 class="h5 card-title fw-bold mb-1">Junior Full Stack Developer</h3>
+              <p class="small text-body-secondary mb-3">Himalaya Digital Labs</p>
+              <p class="card-text small flex-grow-1">
+                Build responsive web interfaces and REST API endpoints alongside senior mentors on client SaaS platforms.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="badge bg-body-secondary text-body" data-bs-toggle="tooltip" title="Core markup & styling">HTML/CSS</span>
+                <span class="badge bg-body-secondary text-body">Bootstrap 5</span>
+                <span class="badge bg-body-secondary text-body">JavaScript</span>
+                <span class="badge bg-body-secondary text-body">Node.js</span>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-primary btn-sm flex-grow-1" data-bs-toggle="modal" data-bs-target="#applyModal" data-role="Junior Full Stack Developer" data-company="Himalaya Digital Labs">Apply Now</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal" data-role="Junior Full Stack Developer" data-company="Himalaya Digital Labs" data-location="Kathmandu (Hybrid)" data-salary="NPR 35,000 – 45,000 / mo" data-summary="Work across responsive Bootstrap/CSS frontends and Node.js REST APIs. Ideal for graduates and final-year/IT students with a solid portfolio.">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-12 col-md-6 col-lg-4 job-col" data-category="frontend">
+          <div class="card h-100 shadow-sm job-card">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge text-bg-info">Frontend</span>
+                <span class="badge text-bg-light border text-body">On-site &middot; Bharatpur</span>
+              </div>
+              <h3 class="h5 card-title fw-bold mb-1">Frontend UI Developer Intern</h3>
+              <p class="small text-body-secondary mb-3">Chitwan Cloud Works</p>
+              <p class="card-text small flex-grow-1">
+                Translate Figma wireframes into accessible, mobile-first web pages using semantic HTML5, CSS Grid, and Bootstrap.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="badge bg-body-secondary text-body">HTML5</span>
+                <span class="badge bg-body-secondary text-body">CSS Grid</span>
+                <span class="badge bg-body-secondary text-body">Accessibility</span>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-primary btn-sm flex-grow-1" data-bs-toggle="modal" data-bs-target="#applyModal" data-role="Frontend UI Developer Intern" data-company="Chitwan Cloud Works">Apply Now</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal" data-role="Frontend UI Developer Intern" data-company="Chitwan Cloud Works" data-location="Bharatpur, Chitwan (On-site)" data-salary="NPR 18,000 – 25,000 / mo" data-summary="Paid 6-month internship converting design specs into fast, WCAG-friendly responsive pages. Code reviews provided twice weekly.">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-12 col-md-6 col-lg-4 job-col" data-category="backend">
+          <div class="card h-100 shadow-sm job-card">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge text-bg-dark">Backend</span>
+                <span class="badge text-bg-light border text-body">Remote</span>
+              </div>
+              <h3 class="h5 card-title fw-bold mb-1">Backend API Trainee</h3>
+              <p class="small text-body-secondary mb-3">Sagarmatha FinTech</p>
+              <p class="card-text small flex-grow-1">
+                Assist with building secure JSON APIs, database migrations, and automated integration tests using Express and PostgreSQL.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="badge bg-body-secondary text-body">REST API</span>
+                <span class="badge bg-body-secondary text-body">SQL</span>
+                <span class="badge bg-body-secondary text-body">Git</span>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-primary btn-sm flex-grow-1" data-bs-toggle="modal" data-bs-target="#applyModal" data-role="Backend API Trainee" data-company="Sagarmatha FinTech">Apply Now</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal" data-role="Backend API Trainee" data-company="Sagarmatha FinTech" data-location="Remote (Nepal)" data-salary="NPR 30,000 – 40,000 / mo" data-summary="Great entry point for developers interested in server-side validation, HTTP status codes, relational databases, and API documentation.">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-12 col-md-6 col-lg-4 job-col" data-category="fullstack">
+          <div class="card h-100 shadow-sm job-card">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge text-bg-primary">Full Stack</span>
+                <span class="badge text-bg-light border text-body">Remote</span>
+              </div>
+              <h3 class="h5 card-title fw-bold mb-1">Graduate Web Engineer</h3>
+              <p class="small text-body-secondary mb-3">PeakView Education</p>
+              <p class="card-text small flex-grow-1">
+                Maintain and extend student learning dashboards with interactive JavaScript widgets and a PHP/MySQL backend.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="badge bg-body-secondary text-body">LAMP Stack</span>
+                <span class="badge bg-body-secondary text-body">JavaScript</span>
+                <span class="badge bg-body-secondary text-body">Bootstrap</span>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-primary btn-sm flex-grow-1" data-bs-toggle="modal" data-bs-target="#applyModal" data-role="Graduate Web Engineer" data-company="PeakView Education">Apply Now</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal" data-role="Graduate Web Engineer" data-company="PeakView Education" data-location="Remote" data-salary="NPR 32,000 – 42,000 / mo" data-summary="Full-stack role supporting online course portals, form handling, and responsive reporting tables used by thousands of learners.">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-12 col-md-6 col-lg-4 job-col" data-category="frontend">
+          <div class="card h-100 shadow-sm job-card">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge text-bg-info">Frontend</span>
+                <span class="badge text-bg-light border text-body">Hybrid &middot; Lalitpur</span>
+              </div>
+              <h3 class="h5 card-title fw-bold mb-1">Junior JavaScript Developer</h3>
+              <p class="small text-body-secondary mb-3">Valley Pixel Studio</p>
+              <p class="card-text small flex-grow-1">
+                Create interactive booking tools, search filters, and API-connected frontends using modern ES6+ JavaScript.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="badge bg-body-secondary text-body">ES6+</span>
+                <span class="badge bg-body-secondary text-body">Fetch API</span>
+                <span class="badge bg-body-secondary text-body">DOM</span>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-primary btn-sm flex-grow-1" data-bs-toggle="modal" data-bs-target="#applyModal" data-role="Junior JavaScript Developer" data-company="Valley Pixel Studio">Apply Now</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal" data-role="Junior JavaScript Developer" data-company="Valley Pixel Studio" data-location="Lalitpur (Hybrid)" data-salary="NPR 30,000 – 38,000 / mo" data-summary="Focused on client-side state, asynchronous API calls, form validation, and cross-browser testing.">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-12 col-md-6 col-lg-4 job-col" data-category="backend">
+          <div class="card h-100 shadow-sm job-card">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge text-bg-dark">Backend</span>
+                <span class="badge text-bg-light border text-body">Hybrid &middot; Pokhara</span>
+              </div>
+              <h3 class="h5 card-title fw-bold mb-1">Associate Data &amp; Web Dev</h3>
+              <p class="small text-body-secondary mb-3">Annapurna Travel Tech</p>
+              <p class="card-text small flex-grow-1">
+                Build itinerary management endpoints, optimise SQL queries, and help maintain Bootstrap-based admin panels.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                <span class="badge bg-body-secondary text-body">Python</span>
+                <span class="badge bg-body-secondary text-body">MySQL</span>
+                <span class="badge bg-body-secondary text-body">JSON</span>
+              </div>
+              <div class="d-flex gap-2 mt-auto">
+                <button type="button" class="btn btn-primary btn-sm flex-grow-1" data-bs-toggle="modal" data-bs-target="#applyModal" data-role="Associate Data &amp; Web Dev" data-company="Annapurna Travel Tech">Apply Now</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#detailModal" data-role="Associate Data &amp; Web Dev" data-company="Annapurna Travel Tech" data-location="Pokhara (Hybrid)" data-salary="NPR 32,000 – 40,000 / mo" data-summary="Great mix of backend logic, relational database queries, and internal tooling built with Bootstrap 5.">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination Component -->
+      <nav aria-label="Job listings pagination" class="mt-4 d-flex justify-content-center">
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item disabled"><span class="page-link">Previous</span></li>
+          <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+          <li class="page-item disabled"><span class="page-link" title="Sample dataset contains 1 page">2</span></li>
+          <li class="page-item disabled"><span class="page-link">Next</span></li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- Responsive Table: Application Tracker -->
+    <section id="tracker" class="mb-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-body py-3 d-flex justify-content-between align-items-center">
+          <h2 class="h5 fw-bold mb-0">Recent Applications (<code>.table-responsive</code>)</h2>
+          <span class="small text-body-secondary">Submit any Quick Apply modal to add a row</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Role</th>
+                <th scope="col">Company</th>
+                <th scope="col">Applicant</th>
+                <th scope="col">Submitted</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="trackerBody">
+              <tr>
+                <td class="fw-medium">Junior Web Developer (Sample)</td>
+                <td>Narayani Tech Studio</td>
+                <td>Anish Kumal</td>
+                <td>2026-12-10</td>
+                <td><span class="badge text-bg-warning">Under Review</span></td>
+              </tr>
+              <tr>
+                <td class="fw-medium">UI Intern (Sample)</td>
+                <td>Everest Apps</td>
+                <td>Anish Kumal</td>
+                <td>2026-12-04</td>
+                <td><span class="badge text-bg-info">Interview</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accordion + Component Audit Grid -->
+    <div class="row g-4 mb-4">
+      <section id="prep-faq" class="col-12 col-lg-6">
+        <h2 class="h4 fw-bold mb-3">Interview Prep FAQ (Accordion)</h2>
+        <div class="accordion shadow-sm" id="faqAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                What do employers look for in a junior full stack portfolio?
+              </button>
+            </h3>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body small text-body-secondary">
+                Clean, working examples that demonstrate genuine understanding of HTML, CSS, responsive frameworks, JavaScript interactivity, and how the browser communicates with a backend and database.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                Why does Bootstrap 5 load bootstrap.bundle.min.js instead of jQuery?
+              </button>
+            </h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body small text-body-secondary">
+                Bootstrap 5 dropped jQuery in favour of lighter vanilla JavaScript. The <code>bundle</code> file also includes Popper.js, which positions tooltips, popovers, and dropdown menus automatically.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                How does Bootstrap's 12-column grid handle different screens?
+              </button>
+            </h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body small text-body-secondary">
+                It is mobile-first. Classes such as <code>col-12 col-md-6 col-lg-4</code> stack cards at full width on phones, switch to two columns at 768px, and three columns at 992px and above.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="audit" class="col-12 col-lg-6">
+        <h2 class="h4 fw-bold mb-3">Bootstrap 5.3 Features Demonstrated</h2>
+        <div class="card shadow-sm">
+          <ul class="list-group list-group-flush small">
+            <li class="list-group-item"><strong>12-Column Grid &amp; Gutters:</strong> <code>.container</code>, <code>.row.g-4</code>, <code>.col-12.col-md-6.col-lg-4</code></li>
+            <li class="list-group-item"><strong>Navigation &amp; Offcanvas:</strong> <code>.navbar-expand-lg</code>, <code>.sticky-top</code>, <code>.offcanvas-end</code></li>
+            <li class="list-group-item"><strong>Native Color Modes:</strong> <code>data-bs-theme="light|dark"</code> with semantic <code>bg-body</code> / <code>text-body-secondary</code></li>
+            <li class="list-group-item"><strong>Interactive Plugins:</strong> Modal, Accordion, Toast, Tooltip, Dismissible Alert, Nav Pills</li>
+            <li class="list-group-item"><strong>Validated Forms:</strong> <code>.needs-validation</code>, <code>.was-validated</code>, <code>.form-floating</code>, <code>.input-group</code></li>
+            <li class="list-group-item"><strong>Data &amp; Feedback:</strong> <code>.card</code>, <code>.progress</code>, <code>.list-group</code>, <code>.badge</code>, <code>.table-responsive</code>, <code>.pagination</code></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-top bg-body py-3 small text-body-secondary">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>Fictional job board prototype &middot; <strong>CET138 Assignment 1</strong> &middot; Anish Kumal (250970552)</span>
+      <span>
+        <a href="../index.html#bootstrap" class="text-decoration-none">&larr; Back to ePortfolio</a> &middot;
+        <a href="javascript-demo.html" class="text-decoration-none">Next: JavaScript &rarr;</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Job Details Modal -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title h5 fw-bold" id="detailModalLabel">Role Details</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">
+          <p class="mb-1"><strong>Company:</strong> <span id="detCompany"></span></p>
+          <p class="mb-1"><strong>Location:</strong> <span id="detLocation"></span></p>
+          <p class="mb-3"><strong>Estimated Range:</strong> <span id="detSalary"></span></p>
+          <p id="detSummary" class="text-body-secondary mb-0"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary btn-sm" id="detApplyBtn">Proceed to Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Apply Modal with Bootstrap Native Validation -->
+  <div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="applyForm" class="needs-validation" novalidate>
+          <div class="modal-header">
+            <div>
+              <h3 class="modal-title h5 fw-bold" id="applyModalLabel">Quick Application</h3>
+              <div class="small text-body-secondary" id="applyRoleMeta"></div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="appName" placeholder="Full Name" value="Anish Kumal" required minlength="2">
+              <label for="appName">Full Name</label>
+              <div class="valid-feedback">Looks good!</div>
+              <div class="invalid-feedback">Please enter your full name (at least 2 characters).</div>
+            </div>
+            <div class="form-floating mb-3">
+              <input type="email" class="form-control" id="appEmail" placeholder="name@example.com" value="anishkumal1000@gmail.com" required>
+              <label for="appEmail">Email Address</label>
+              <div class="invalid-feedback">Please provide a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label for="appExperience" class="form-label small fw-medium">Availability</label>
+              <select class="form-select" id="appExperience" required>
+                <option value="">Choose availability...</option>
+                <option value="Part-time / Internship">Part-time / Internship</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Remote Flexible">Remote Flexible</option>
+              </select>
+              <div class="invalid-feedback">Please choose your availability.</div>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="appConfirm" required>
+              <label class="form-check-label small" for="appConfirm">
+                I understand this is a local demo application (no data leaves my browser).
+              </label>
+              <div class="invalid-feedback">You must confirm before submitting.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">Submit Application</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="submitToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg">Application submitted!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Locally bundled Bootstrap 5.3.9 JS (includes Popper.js) -->
+  <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* Sync initial theme with main portfolio if set */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("bsThemeBtn");
+      try {
+        const saved = localStorage.getItem("cet138-portfolio-theme");
+        if (saved === "dark" || saved === "light") root.setAttribute("data-bs-theme", saved);
+      } catch (_) {}
+
+      function syncThemeBtn() {
+        const isDark = root.getAttribute("data-bs-theme") === "dark";
+        themeBtn.textContent = isDark ? "Light Theme" : "Dark Theme";
+        themeBtn.setAttribute("aria-pressed", String(isDark));
+      }
+      syncThemeBtn();
+
+      themeBtn.addEventListener("click", function () {
+        const next = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-bs-theme", next);
+        try { localStorage.setItem("cet138-portfolio-theme", next); } catch (_) {}
+        syncThemeBtn();
+      });
+
+      /* Toggle 12-column grid guide overlay */
+      const gridBtn = document.getElementById("toggleGridBtn");
+      const gridOverlay = document.getElementById("gridOverlay");
+      gridBtn.addEventListener("click", function () {
+        const visible = gridOverlay.classList.toggle("is-visible");
+        gridBtn.setAttribute("aria-pressed", String(visible));
+        gridBtn.textContent = visible ? "Hide 12-Col Grid" : "Show 12-Col Grid";
+      });
+
+      /* Initialise Bootstrap Tooltips */
+      document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+        new bootstrap.Tooltip(el);
+      });
+
+      /* Filter job cards via Bootstrap Nav Pills */
+      document.getElementById("roleFilter").addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-filter]");
+        if (!btn) return;
+        const filter = btn.getAttribute("data-filter");
+        this.querySelectorAll("button[data-filter]").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", String(b === btn));
+        });
+        document.querySelectorAll(".job-col").forEach(function (col) {
+          col.classList.toggle("d-none", filter !== "all" && col.getAttribute("data-category") !== filter);
+        });
+      });
+
+      /* Populate Details Modal */
+      let activeRole = "";
+      let activeCompany = "";
+      const detailModalEl = document.getElementById("detailModal");
+      detailModalEl.addEventListener("show.bs.modal", function (event) {
+        const trigger = event.relatedTarget;
+        if (!trigger) return;
+        activeRole = trigger.getAttribute("data-role") || "";
+        activeCompany = trigger.getAttribute("data-company") || "";
+        document.getElementById("detailModalLabel").textContent = activeRole;
+        document.getElementById("detCompany").textContent = activeCompany;
+        document.getElementById("detLocation").textContent = trigger.getAttribute("data-location") || "";
+        document.getElementById("detSalary").textContent = trigger.getAttribute("data-salary") || "";
+        document.getElementById("detSummary").textContent = trigger.getAttribute("data-summary") || "";
+      });
+
+      const applyModal = new bootstrap.Modal(document.getElementById("applyModal"));
+      document.getElementById("detApplyBtn").addEventListener("click", function () {
+        bootstrap.Modal.getInstance(detailModalEl).hide();
+        document.getElementById("applyRoleMeta").textContent = activeRole + " · " + activeCompany;
+        applyModal.show();
+      });
+
+      /* Populate Apply Modal */
+      document.getElementById("applyModal").addEventListener("show.bs.modal", function (event) {
+        const trigger = event.relatedTarget;
+        if (trigger) {
+          activeRole = trigger.getAttribute("data-role") || "Junior Developer";
+          activeCompany = trigger.getAttribute("data-company") || "GradLaunch";
+          document.getElementById("applyRoleMeta").textContent = activeRole + " · " + activeCompany;
+        }
+      });
+
+      /* Bootstrap Custom Validation + Toast + Append to Tracker Table */
+      const applyForm = document.getElementById("applyForm");
+      const toast = new bootstrap.Toast(document.getElementById("submitToast"), { delay: 4000 });
+      applyForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!applyForm.checkValidity()) {
+          event.stopPropagation();
+          applyForm.classList.add("was-validated");
+          return;
+        }
+        const applicant = document.getElementById("appName").value.trim();
+        const tr = document.createElement("tr");
+        const today = new Date().toISOString().slice(0, 10);
+        [activeRole, activeCompany, applicant, today].forEach(function (val, idx) {
+          const td = document.createElement("td");
+          if (idx === 0) td.className = "fw-medium";
+          td.textContent = val;
+          tr.appendChild(td);
+        });
+        const statusTd = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "badge text-bg-success";
+        badge.textContent = "Submitted";
+        statusTd.appendChild(badge);
+        tr.appendChild(statusTd);
+        document.getElementById("trackerBody").prepend(tr);
+
+        applyModal.hide();
+        applyForm.classList.remove("was-validated");
+        document.getElementById("appExperience").value = "";
+        document.getElementById("appConfirm").checked = false;
+
+        document.getElementById("toastMsg").textContent = "Demo application sent for " + activeRole + " at " + activeCompany + "!";
+        toast.show();
+      });
+    })();
+  </script>
+</body>
+</html>

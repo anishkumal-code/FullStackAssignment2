@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevTrack — Vanilla ES6+ JavaScript interactive job application tracker demo for CET138 Assignment 1.">
+  <meta name="author" content="Anish Kumal (250970552)">
+  <title>Demo 05: Vanilla JavaScript — DevTrack Tracker | Anish Kumal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%23ffffff'%3EAK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="js-demo.css">
+</head>
+<body>
+  <nav class="demo-bar" aria-label="Portfolio navigation">
+    <div class="wrap demo-bar-inner">
+      <a href="../index.html#javascript">&larr; Back to Portfolio (Section 05: JavaScript)</a>
+      <div class="demo-bar-mid">
+        <span>Demo 05 of 05 &middot; Vanilla ES6+ JavaScript (0 Frameworks)</span>
+        <button type="button" id="themeBtn" class="bar-btn" aria-pressed="false">Dark Mode</button>
+      </div>
+      <a href="../index.html#references">Finish: References &rarr;</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="page-head">
+      <div>
+        <h1>DevTrack &mdash; Job Application Tracker</h1>
+        <p style="margin:0;color:var(--ink-muted);font-size:0.94rem;">
+          Pure Vanilla ES6+ JavaScript (<code>js-demo.js</code>): CRUD, event delegation, debounced search, custom validation, <code>localStorage</code>, <code>async/await</code> mock sync, JSON export, and XSS-safe DOM updates.
+        </p>
+      </div>
+      <div class="head-actions">
+        <button type="button" id="btnAddApp" class="btn btn-primary">+ Add Application</button>
+        <button type="button" id="btnSyncApi" class="btn">Sync Mock API</button>
+        <button type="button" id="btnExport" class="btn">Export JSON</button>
+        <button type="button" id="btnReset" class="btn">Reset Data</button>
+      </div>
+    </header>
+
+    <!-- Live Async API Banner -->
+    <div id="apiBanner" class="api-banner" role="status" aria-live="polite">
+      <span id="apiMsg"></span>
+      <button type="button" id="apiRetryBtn" class="btn btn-xs" hidden>Retry Without Error</button>
+    </div>
+
+    <!-- Computed KPI Cards (.reduce()) -->
+    <section class="kpi-grid" aria-label="Application pipeline statistics">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Tracked</div>
+        <div id="kpiTotal" class="kpi-val">0</div>
+        <div class="kpi-sub">All saved roles</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Pipeline</div>
+        <div id="kpiActive" class="kpi-val">0</div>
+        <div class="kpi-sub">Applied + Interview</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Interviews</div>
+        <div id="kpiInterviews" class="kpi-val">0</div>
+        <div class="kpi-sub">Scheduled stages</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Offers</div>
+        <div id="kpiOffers" class="kpi-val">0</div>
+        <div class="kpi-sub">Received offers</div>
+      </div>
+    </section>
+
+    <!-- Segmented Breakdown Bar -->
+    <section class="seg-wrap" aria-label="Status distribution">
+      <div id="segBar" class="seg-bar" aria-hidden="true"></div>
+      <div id="segLegend" class="seg-legend"></div>
+    </section>
+
+    <!-- Search, Filter & Sort Toolbar -->
+    <section class="toolbar" aria-label="Filter and sort applications">
+      <div class="search-wrap">
+        <label for="searchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;">Search applications</label>
+        <input type="search" id="searchInput" class="input" placeholder="Search company, role, location... (press /)">
+      </div>
+
+      <label for="filterStatus" style="position:absolute;width:1px;height:1px;overflow:hidden;">Filter by status</label>
+      <select id="filterStatus" class="select">
+        <option value="ALL">All Statuses</option>
+        <option value="Wishlist">Wishlist</option>
+        <option value="Applied">Applied</option>
+        <option value="Interview">Interview</option>
+        <option value="Offer">Offer</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+
+      <label for="filterMode" style="position:absolute;width:1px;height:1px;overflow:hidden;">Filter by work mode</label>
+      <select id="filterMode" class="select">
+        <option value="ALL">All Work Modes</option>
+        <option value="Remote">Remote</option>
+        <option value="Hybrid">Hybrid</option>
+        <option value="On-site">On-site</option>
+      </select>
+
+      <label for="sortSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;">Sort applications</label>
+      <select id="sortSelect" class="select">
+        <option value="date-desc">Sort: Newest</option>
+        <option value="starred">Sort: Starred First</option>
+        <option value="company-asc">Sort: Company A&ndash;Z</option>
+        <option value="salary-desc">Sort: Salary High&ndash;Low</option>
+      </select>
+
+      <label class="sim-err-label" title="Enable to test async/await try/catch error handling">
+        <input type="checkbox" id="simErrorChk"> Simulate API error
+      </label>
+    </section>
+
+    <!-- Applications Table -->
+    <section class="list-card" aria-label="Applications list">
+      <div class="list-meta">
+        <span id="visibleCount">Showing 0 applications</span>
+        <span>Shortcuts: <kbd>/</kbd> search &middot; <kbd>Esc</kbd> close modal &middot; Try entering <code>&lt;script&gt;</code> text to verify XSS-safe escaping</span>
+      </div>
+      <div class="tbl-scroll">
+        <table class="app-table">
+          <thead>
+            <tr>
+              <th scope="col" style="width:42px;"><span style="position:absolute;width:1px;height:1px;overflow:hidden;">Star</span></th>
+              <th scope="col">Role &amp; Company</th>
+              <th scope="col">Mode</th>
+              <th scope="col">Monthly (NPR)</th>
+              <th scope="col">Date</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appTbody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state" hidden>
+        <p style="font-weight:600;color:var(--ink);">No matching applications found.</p>
+        <p style="font-size:0.84rem;margin:0;">Try clearing your search filter or click <strong>+ Add Application</strong>.</p>
+      </div>
+    </section>
+
+    <!-- Collapsible Live JS Event Log -->
+    <details class="log-details" open>
+      <summary>
+        <span>Under the Hood &middot; Live JavaScript Event &amp; State Log</span>
+        <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);">Click to toggle</span>
+      </summary>
+      <ul id="eventLog" class="event-log" aria-live="polite"></ul>
+    </details>
+  </main>
+
+  <footer class="demo-footer">
+    <div class="wrap demo-footer-row">
+      <span><strong>CET138 Assignment 1</strong> &middot; Anish Kumal (250970552) &middot; BSc.IT, ISMT College</span>
+      <span>
+        <a href="bootstrap-demo.html">&larr; Prev: Bootstrap 5</a> &middot;
+        <a href="../index.html#javascript">Back to ePortfolio</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Accessible Add / Edit Modal -->
+  <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modalTitle">Add Application</h2>
+        <button type="button" id="modalCloseBtn" class="btn btn-xs" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="appForm" novalidate>
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fCompany">Company Name *</label>
+              <input type="text" id="fCompany" class="input" placeholder="e.g., Chitwan Cloud Works">
+              <div id="err-company" class="err-msg" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="fRole">Role Title *</label>
+              <input type="text" id="fRole" class="input" placeholder="e.g., Junior Full Stack Dev">
+              <div id="err-role" class="err-msg" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fLocation">Location</label>
+              <input type="text" id="fLocation" class="input" placeholder="e.g., Bharatpur / Remote">
+            </div>
+            <div class="field">
+              <label for="fMode">Work Mode</label>
+              <select id="fMode" class="select">
+                <option value="Hybrid">Hybrid</option>
+                <option value="Remote">Remote</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fSalary">Monthly Salary / Stipend (NPR)</label>
+              <input type="number" id="fSalary" class="input" min="0" step="1000" placeholder="35000">
+              <div id="err-salary" class="err-msg" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="fStatus">Status</label>
+              <select id="fStatus" class="select">
+                <option value="Wishlist">Wishlist</option>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fDate">Date *</label>
+              <input type="date" id="fDate" class="input">
+              <div id="err-date" class="err-msg" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="fUrl">Job Posting URL (optional)</label>
+              <input type="url" id="fUrl" class="input" placeholder="https://example.com/job">
+              <div id="err-url" class="err-msg" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fNotes">Notes</label>
+            <textarea id="fNotes" class="textarea" rows="3" maxlength="240" placeholder="Interview prep, stack requirements, key contacts..."></textarea>
+            <div class="char-row">
+              <span>Saved locally to <code>localStorage</code></span>
+              <span id="charCount">0 / 240</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="modalCancelBtn" class="btn">Cancel</button>
+          <button type="submit" id="modalSubmitBtn" class="btn btn-primary">Add Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Undo Toast -->
+  <div id="undoToast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="undoText">Item deleted</span>
+    <button type="button" id="undoBtn">Undo</button>
+  </div>
+
+  <script src="js-demo.js" defer></script>
+</body>
+</html>
