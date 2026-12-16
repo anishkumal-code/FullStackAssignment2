@@ -12,13 +12,6 @@ Email        : anishkumal1000@gmail.com
 Module Tutor : Rupak Sir
 Submitted    : December 2026
 
-HOW TO VIEW
------------
-1. Extract the full contents of this ZIP archive into a folder.
-2. Open `index.html` in any modern browser (Chrome, Edge, Firefox, or Safari).
-3. No internet connection, server, or build step is required — Bootstrap 5.3.9
-   and the fonts are bundled locally inside `assets/`, and all links use
-   relative paths so everything works reliably via file:// or HTTP.
 
 INCLUDED SECTIONS & STANDALONE WORKING EXAMPLES
 -----------------------------------------------
